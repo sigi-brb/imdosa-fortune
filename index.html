@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="임도사와 함께 보는 운세 놀이터. 단일 HTML 파일로 동작합니다.">
+<meta name="description" content="임도사와 함께 보는 운세 놀이터. 내 사주, 오늘·내년 운세, 궁합과 부적을 무료로 볼 수 있어요.">
 <link rel="icon" href="data:,">
 <title>임도사 운세 놀이터</title>
 <style>
@@ -166,14 +166,24 @@ details.topic[open] summary:after{content:"－"} details.topic .topic-body{paddi
 .preset-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .preset{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:18px;padding:12px;font-weight:900;text-align:left}
 .preset[aria-pressed="true"]{background:#fff0b8;border-color:#d9a400;color:#5b3b00}
-.deploy-steps{counter-reset:deploy;display:grid;gap:12px;padding:0;list-style:none}
-.deploy-steps li{counter-increment:deploy;position:relative;background:var(--surface);border:1.5px solid var(--border);
-  border-radius:22px;padding:17px 17px 17px 62px;box-shadow:var(--shadow-sm);line-height:1.65}
-.deploy-steps li:before{content:counter(deploy);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:900}
-.deploy-steps strong{display:block;font-size:16px;margin-bottom:4px}.deploy-steps p{margin:5px 0;color:var(--dim);font-size:14.5px}
-code{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;overflow-wrap:anywhere}
-.url-box{background:#34283d;color:#fff;border-radius:17px;padding:14px 16px;overflow-wrap:anywhere;line-height:1.6;font-weight:750}
+.ask-answer{margin-top:16px;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px}
+.ask-answer h3{font-size:15px;color:var(--accent-dark);margin:18px 0 6px}
+.ask-answer h3:first-of-type{margin-top:8px}
+.ask-conclusion{font-size:18px;font-weight:850;line-height:1.55;margin:0}
+.ask-easy{line-height:1.7;margin:0;font-size:15.5px}
+.action-list{margin:0;padding:0;list-style:none;display:grid;gap:9px;counter-reset:act}
+.action-list li{counter-increment:act;display:flex;gap:11px;align-items:flex-start;line-height:1.65;font-size:15.5px;
+  background:var(--mint-soft);border-radius:16px;padding:12px 14px}
+.action-list li:before{content:counter(act);flex:0 0 auto;display:grid;place-items:center;width:26px;height:26px;
+  border-radius:50%;background:var(--mint);color:#fff;font-weight:900;font-size:14px;margin-top:1px}
+@media(prefers-color-scheme:dark){.action-list li:before{color:#0d2b21}}
+.ask-caution{margin-top:16px}
+details.ask-detail{margin-top:16px;border-top:1px dashed var(--border);padding-top:12px}
+details.ask-detail summary{cursor:pointer;font-weight:850;color:var(--dim);font-size:14px;list-style:none}
+details.ask-detail summary::-webkit-details-marker{display:none}
+details.ask-detail summary:after{content:" ＋";color:var(--accent-dark)}
+details.ask-detail[open] summary:after{content:" －"}
+details.ask-detail .detail-text{color:var(--dim);font-size:13.5px;line-height:1.7;margin:10px 0 0}
 .footer{margin-top:38px;color:var(--dim);font-size:12.5px;line-height:1.65;text-align:center}
 [hidden]{display:none!important}
 @media(min-width:680px){
@@ -189,7 +199,7 @@ code{background:var(--surface2);border:1px solid var(--border);border-radius:7px
   .grid2,.grid3{grid-template-columns:1fr}.form-grid{grid-template-columns:1.35fr 1fr 1fr}
   .pillar{padding:11px 4px}.pillar .hanja{font-size:29px}.hidden-list{font-size:11px}
   .slot-grid{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:96px 1fr}
-  .steps li{font-size:13px}.deploy-steps li{padding-left:56px}
+  .steps li{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.bottom-nav,.toast,.no-print{display:none!important}.wrap{padding-bottom:20px}body{background:#fff}}
@@ -1433,9 +1443,49 @@ code{background:var(--surface2);border:1px solid var(--border);border-radius:7px
     const q = question.toLowerCase();
     const reading = buildReading(core);
     const byTopic = (topic) => reading.find((r) => r.topic === topic);
-    const guardrail = /(병원|진단|약|치료|소송|재판|주식|코인|투자|합격)/.test(q) ? "먼저 짚으면, 이 답변은 전통 명리 해석의 참고이며 의학·법률·투자·합격 결과를 보장하지 않습니다. 중요한 결정은 전문가 상담과 함께 보세요. " : "";
+    const counts = Object.fromEntries(core.groupCounts.map((g) => [g.group, g.count]));
+    const dominant = [...core.groupCounts].sort((a, b) => b.count - a.count)[0]?.group ?? "비겁";
+    const strong = core.strength.score >= 56;
+    const weak = core.strength.score <= 44;
+    const currentDaeun = core.daeun.periods.find((p) => p.isCurrent);
+    const nextDaeun = core.daeun.periods.find((p) => p.ageFrom > core.ageNow);
+    const nearShift = nextDaeun ? nextDaeun.ageFrom - core.ageNow <= 2 : false;
+    const sortedEl = [...core.elementBalance].sort((a, b) => b.percent - a.percent);
+    const lacking = sortedEl[sortedEl.length - 1];
+    const GROUP_PLAIN = {
+      비겁: "사람들과 나란히 움직일 때 힘이 붙는 쪽",
+      식상: "생각을 말·글·결과물로 꺼낼 때 힘이 붙는 쪽",
+      재성: "돈과 현실의 구조를 챙길 때 힘이 붙는 쪽",
+      관성: "책임과 규칙이 또렷할 때 힘이 붙는 쪽",
+      인성: "배우고 정리할 시간이 있을 때 힘이 붙는 쪽"
+    };
+    const YEAR_PLAIN = {
+      비겁: "사람들 사이에서 내 몫과 경계를 챙기게 되는 해",
+      식상: "내 생각을 밖으로 보여주기 좋은 해",
+      재성: "돈의 흐름과 현실적인 결정을 점검하게 되는 해",
+      관성: "책임이 늘고 내 위치를 다지게 되는 해",
+      인성: "배움과 문서, 자격 같은 기반을 쌓기 좋은 해"
+    };
+    const ELEMENT_HABIT = {
+      목: "아침에 가볍게 걷고 새 계획 하나 세우기",
+      화: "햇빛 쬐며 몸을 따뜻하게 움직이고 사람 만나기",
+      토: "식사와 수면 시간을 일정하게 지키고 주변 정리하기",
+      금: "할 일을 줄이고 기준을 정해 하나씩 마무리하기",
+      수: "충분히 쉬고 생각을 기록으로 정리하기"
+    };
+    const seunGroup = sipsinOf(core.dayStem, ((core.seun.year - 4) % 60 + 60) % 60 % 10).group;
+    const shiftNote = nearShift && nextDaeun
+      ? ` 지금은 10년 단위 큰 흐름이 바뀌는 길목(${nextDaeun.ageFrom}세 무렵) 근처라, 마음이 흔들리고 방향을 바꾸고 싶어지기 쉬운 때예요. 그래서 큰 결정은 조건을 확인한 뒤에 하는 편이 안전해요.`
+      : currentDaeun
+        ? ` 지금의 큰 흐름은 ${currentDaeun.ageTo}세까지 이어지니, 급하게 결론을 내리지 않아도 돼요.`
+        : "";
+    const guardrail = /(병원|진단|약|치료|소송|재판|주식|코인|투자|합격)/.test(q)
+      ? "이 답변은 전통 명리 해석의 참고일 뿐, 의학·법률·투자·합격 결과를 보장하지 않아요. 중요한 결정은 전문가 상담과 함께 보세요."
+      : "";
     let topic = "summary";
-    if (/(돈|재물|수입|월급|사업|장사|부자)/.test(q))
+    if (/(공부|시험|자격|학교|합격|복습|암기)/.test(q))
+      topic = "study";
+    else if (/(돈|재물|수입|월급|사업|장사|부자)/.test(q))
       topic = "wealth";
     else if (/(직업|일|이직|회사|커리어|승진|취업)/.test(q))
       topic = "career";
@@ -1447,52 +1497,177 @@ code{background:var(--surface2);border:1px solid var(--border);border-radius:7px
       topic = "personality";
     else if (/(올해|내년|시기|언제|운세|대운|흐름)/.test(q))
       topic = "timing";
-    else if (/(공부|시험|자격|학교)/.test(q))
-      topic = "career";
+    const TOPIC_LABEL = {
+      wealth: "돈·수입",
+      career: "직업·이직",
+      study: "공부·시험",
+      relationship: "연애·관계",
+      health: "건강 습관",
+      personality: "성격·강점",
+      timing: "올해·시기",
+      summary: "전체 흐름"
+    };
+    const section = byTopic(topic);
+    const detail = (section?.paragraphs ?? []).map((p) => p.text).join(" ");
+    const baseChips = (section?.paragraphs ?? []).flatMap((p) => p.chips).slice(0, 4);
+    const make = (conclusion, easy, actions, caution, extraDetail, chips) => ({
+      topic,
+      topicLabel: TOPIC_LABEL[topic] ?? "전체 흐름",
+      conclusion,
+      easy,
+      actions,
+      caution: guardrail ? `${caution} ${guardrail}` : caution,
+      detail: extraDetail || detail,
+      chips: chips && chips.length ? chips : baseChips,
+      answer: `${conclusion} ${easy}`
+    });
+    if (topic === "study") {
+      return make(
+        counts["인성"] >= 2
+          ? "배우고 정리하는 힘이 있는 편이라, 몰아서 외우기보다 정리 노트를 만들며 쌓는 방식이 잘 맞아요."
+          : "한 번에 몰아치는 방식보다, 짧게 나눠 자주 반복할 때 기억에 남는 편이에요.",
+        `당신은 ${GROUP_PLAIN[dominant]}이에요. 올해는 ${YEAR_PLAIN[seunGroup]}로 읽히니, 목표를 하나로 좁혀 꾸준히 쌓는 해로 쓰면 좋아요.${shiftNote}`,
+        [
+          "시험·자격의 범위와 날짜를 먼저 적고, 남은 기간을 주차별로 나눠 보세요.",
+          "하루 공부량을 작게 정하세요. 예: 평일 40분, 주말 복습 1시간처럼 지킬 수 있는 양부터요.",
+          "틀린 문제와 헷갈린 개념만 따로 모아 시험 전에 그 목록만 다시 보세요."
+        ],
+        "합격 여부를 단정할 수는 없어요. 응시 조건·접수 날짜·준비물은 공식 안내로 직접 확인하세요.",
+        detail || summaryOf(core).points.join(" "),
+        baseChips.length ? baseChips : [chip(core.gyeokguk.name, core.gyeokguk.basis)]
+      );
+    }
+    if (topic === "career") {
+      const conclusion = counts["관성"] >= 2
+        ? "책임과 역할이 또렷한 자리에서 인정받기 쉬운 편이에요. 자리를 옮긴다면 연봉보다 먼저 '내 역할이 분명한 곳인지'를 보세요."
+        : counts["식상"] >= 2
+          ? "내 색깔과 결과물을 보여줄 수 있는 일에서 강점이 살아나는 편이에요. 옮긴다면 '만든 것을 보여줄 수 있는 자리인지'를 먼저 보세요."
+          : counts["인성"] >= 2
+            ? "전문성을 쌓아 인정받는 방식이 잘 맞는 편이에요. 옮긴다면 배울 것과 경력으로 남는 것이 있는 자리인지 먼저 보세요."
+            : counts["재성"] >= 2
+              ? "현실 감각이 강점이라 성과와 보상이 눈에 보이는 일에서 힘이 붙어요. 옮긴다면 돈의 구조가 투명한 곳인지 먼저 확인하세요."
+              : counts["비겁"] >= 3
+                ? "혼자보다 동료와 호흡이 맞는 환경에서 힘이 붙는 편이에요. 옮긴다면 함께 일할 사람들이 어떤지부터 보세요."
+                : "한쪽으로 치우치지 않아 역할이 바뀌어도 적응 폭이 넓은 편이에요. 지금은 조건을 비교해 보고 결정해도 늦지 않아요.";
+      return make(
+        conclusion,
+        `당신은 ${GROUP_PLAIN[dominant]}이에요. 올해는 ${YEAR_PLAIN[seunGroup]}로 읽히니, 서둘러 뛰기보다 내 강점이 쓰이는 자리인지 확인하는 해로 쓰면 좋아요.${shiftNote}`,
+        [
+          "지금 자리에서 바꿀 수 있는 것 1가지(업무·부서·역할)를 먼저 적어 보세요. 그걸 바꿔도 답이 없으면 그때 옮기는 쪽이 맞아요.",
+          "관심 있는 자리 2~3곳을 표로 비교하세요. 연봉만이 아니라 역할, 배울 것, 함께 일할 사람을 같이 보세요.",
+          "내 성과 3가지를 숫자와 사례로 정리해 두세요. 면접에서도, 지금 자리에서 협상할 때도 그대로 쓰여요."
+        ],
+        "기분이 상한 날에 바로 사직이나 지원을 결정하지 마세요. 운세는 시기 감각을 보는 참고일 뿐, 연봉·조건·사람은 직접 확인해야 해요."
+      );
+    }
+    if (topic === "wealth") {
+      const conclusion = counts["재성"] >= 2
+        ? "돈과 현실 구조를 다루는 감각이 있는 편이에요. 수입을 늘리는 것만큼, 돈이 새는 구멍을 막는 구조를 만드는 게 먼저예요."
+        : counts["재성"] === 1
+          ? "돈 감각은 분명하지만 한 가지 수입원에 기대기 쉬운 편이에요. 감당 가능한 규모부터 단계적으로 넓히는 순서가 안전해요."
+          : "돈 자체보다 일의 구조와 신용이 먼저 쌓이고 돈이 따라오는 흐름이에요. 결과물을 꾸준히 쌓는 게 재물의 출발점이에요.";
+      return make(
+        conclusion,
+        `당신은 ${GROUP_PLAIN[dominant]}이에요. 올해는 ${YEAR_PLAIN[seunGroup]}로 읽히니, 큰돈을 한 번에 움직이기보다 구조를 점검하기 좋은 때예요.${counts["비겁"] >= 3 ? " 사람과 돈이 섞이는 자리(동업·공동 지출)에서는 몫이 흐려지기 쉬우니 기준을 먼저 정하세요." : ""}`,
+        [
+          "최근 한 달 수입·지출을 한 장 표로 적어 보세요. 어디서 새는지 눈에 보여야 줄일 수 있어요.",
+          "고정비 중 1가지만 줄이거나, 월급날 자동이체로 저축을 먼저 떼어 두세요.",
+          "큰돈이 드는 결정은 하루 묵히고, 조건을 문서로 확인한 뒤에 하세요."
+        ],
+        "특정 투자나 사업이 반드시 된다고 말할 수는 없어요. 빌려주는 돈과 보증은 운세와 별개로 신중하게 보세요."
+      );
+    }
+    if (topic === "relationship") {
+      const dayBranch = core.pillars[2]?.branch ?? 0;
+      const dayMain = (HIDDEN[dayBranch] ?? [])[(HIDDEN[dayBranch] ?? []).length - 1] ?? 0;
+      const dayGroup = sipsinOf(core.dayStem, dayMain).group;
+      return make(
+        `가까운 사이에서는 ${GROUP_PLAIN[dayGroup]}으로 나타나는 편이에요. 상대가 내 마음을 알아서 알아주길 기다리기보다, 짧게라도 말로 꺼낼 때 관계가 편해져요.`,
+        `당신은 ${GROUP_PLAIN[dominant]}이에요.${counts["비겁"] >= 3 ? " 친구 같은 관계는 편하지만, 가까운 사이일수록 경계와 몫을 분명히 할수록 오래가요." : " 상대에게 맞추는 폭이 넓은 만큼, 내 기준을 잃지 않는 선을 정해 두는 게 좋아요."}`,
+        [
+          "고마운 점이나 서운한 점을 한 문장으로 말해 보세요. 길게 설명하지 않아도 돼요.",
+          "다음 약속은 '언제 보자'가 아니라 날짜까지 정해서 잡아 보세요.",
+          "내가 양보할 수 있는 것과 없는 것 1가지씩만 정해 두세요. 그 선이 있으면 덜 지쳐요."
+        ],
+        "상대방의 마음이나 결혼 같은 결과를 단정할 수는 없어요. 상대의 말과 행동을 직접 보고 판단하세요."
+      );
+    }
+    if (topic === "health") {
+      const habit = ELEMENT_HABIT[lacking?.element ?? "토"] ?? ELEMENT_HABIT["토"];
+      return make(
+        `생활 리듬을 먼저 챙기는 게 맞는 흐름이에요. 특히 ${habit} 쪽이 부족한 기운을 보완하는 습관으로 읽혀요.`,
+        `강한 기운은 덜어내고 약한 기운은 채우는 생활이 좋아요. ${strong ? "힘이 남는 편이라 에너지를 쓸 출구(운동·표현)를 정해 두면 답답함이 줄어요." : weak ? "혼자 버티는 방식보다 쉬는 시간과 돕는 루틴을 곁에 둘 때 컨디션이 살아나요." : "상황에 따라 강약을 조절하는 폭이 넓으니, 무리한 날 다음엔 쉬는 날을 붙여 주세요."}`,
+        [
+          `이번 주에 3번만 해 보세요: ${habit}. 매일 하려고 하지 않아도 돼요.`,
+          "자는 시간과 일어나는 시간을 30분 안쪽으로 일정하게 맞춰 보세요.",
+          "몸이 보내는 신호(피곤함·통증)를 메모해 두세요. 반복되면 검진부터 받으세요."
+        ],
+        "이건 생활 습관 수준의 참고예요. 질병 진단이나 치료를 대신하지 않으니, 증상이 있으면 해석보다 병원이 먼저예요."
+      );
+    }
+    if (topic === "personality") {
+      return make(
+        `당신은 ${GROUP_PLAIN[dominant]}이에요. ${strong ? "자기 주도성이 분명해서 방향이 정해지면 밀고 나가는 힘이 강해요." : weak ? "혼자 버티기보다 돕는 사람·환경·루틴이 있을 때 실력이 제대로 나와요." : "상황에 따라 강약을 조절하는 폭이 넓어 적응이 빠른 편이에요."}`,
+        `강점은 '${GROUP_PLAIN[dominant]}'라는 점이에요. ${strong ? "다만 힘이 남을 때 고집으로 비칠 수 있어, 에너지를 쏟을 출구를 정해 두면 균형이 좋아요." : weak ? "무리하게 넓히기보다 기반을 먼저 다지는 순서가 맞아요." : "한쪽으로 치우치는 시기에는 반대쪽 습관을 의식적으로 챙기면 흐름이 안정돼요."}`,
+        [
+          "내 강점이 쓰이는 자리(업무·모임·역할)를 1가지 골라 시간을 더 써 보세요.",
+          strong ? "운동이나 표현처럼 에너지를 쓰는 출구를 주 2회 정해 두세요." : "혼자 다 하지 말고, 도움을 청할 사람 1명을 정해 두세요.",
+          `${ELEMENT_HABIT[lacking?.element ?? "토"]}부터 가볍게 시작해 보세요.`
+        ],
+        "성격은 고정된 게 아니에요. 이 해석은 경향을 보는 참고로만 쓰세요."
+      );
+    }
     if (topic === "timing" && /내년|다음\s*해|명년/.test(q)) {
       const next = yearFortune(core, core.seun.year + 1);
-      return {
-        answer: guardrail + `${next.headline}. ${next.relation.map((p) => p.text).join(" ")} ` + `${next.daeunOverlap.map((p) => p.text).join(" ")} ` + `자세한 분야별·월별 흐름은 연도운세 화면에서 올해와 내년을 전환해 볼 수 있습니다.`,
-        topic,
-        chips: [
-          chip(`내년 세운 ${next.ganji} · ${next.stemSipsin}`, `${next.year}년 간지와 일간의 관계`),
+      const nextGroup = sipsinOf(core.dayStem, ((next.year - 4) % 60 + 60) % 60 % 10).group;
+      return make(
+        `내년(${next.year}년)은 ${YEAR_PLAIN[nextGroup]}로 읽혀요. 올해 안에 기반을 정리해 두면 내년 흐름을 타기 쉬워요.`,
+        `내년의 주제는 '${YEAR_PLAIN[nextGroup]}'예요.${shiftNote} 자세한 달별 흐름은 연도운세 화면에서 내년으로 바꿔 볼 수 있어요.`,
+        [
+          "올해 안에 끝낼 일과 내년으로 넘길 일을 나눠 적어 보세요.",
+          "내년에 하고 싶은 큰일 1가지를 정하고, 필요한 준비를 올해부터 조금씩 시작하세요.",
+          "큰 결정은 조건이 갖춰졌을 때 하세요. 시기만 보고 서두르지 않아도 돼요."
+        ],
+        "특정 달에 반드시 좋은 일이 생긴다고 단정할 수는 없어요. 일정과 조건을 함께 보세요.",
+        `${next.headline}. ${next.relation.map((p) => p.text).join(" ")} ${next.daeunOverlap.map((p) => p.text).join(" ")}`,
+        [
+          chip(`내년 ${next.ganji} · ${next.stemSipsin}`, `${next.year}년 간지와 일간의 관계`),
           ...next.relation.flatMap((p) => p.chips).slice(0, 3)
         ]
-      };
+      );
     }
     if (topic === "timing") {
-      const current = core.daeun.periods.find((p) => p.isCurrent);
-      const next = core.daeun.periods.find((p) => p.ageFrom > core.ageNow);
-      const answer = guardrail + `${core.seun.year}년 ${core.seun.ganji}년은 ${core.seun.stemSipsin}으로 들어오는 해입니다. ${core.seun.note} ` + (current ? `지금은 ${current.ageFrom}~${current.ageTo}세 ${current.ganji} 대운(${current.stemSipsin}·${current.branchSipsin}) 구간으로, ${current.evaluation} ` : "") + (next ? `다음 대운은 ${next.ageFrom}세(${next.yearFrom}년경)부터 ${next.ganji}로 바뀌니, 그 전후 1~2년은 방향 전환기로 보고 큰 결정을 서두르지 않는 편이 좋습니다.` : "");
-      return {
-        answer,
-        topic,
-        chips: [
-          chip(`세운 ${core.seun.ganji} · ${core.seun.stemSipsin}`, "올해 간지와 일간의 관계"),
-          ...current ? [chip(`현재 대운 ${current.ganji}`, `${current.ageFrom}~${current.ageTo}세 구간`)] : [],
-          chip(`용신 후보 ${core.yongsin.map((y) => y.element).join(" · ")}`, core.yongsin[0]?.reason ?? "")
+      return make(
+        `올해(${core.seun.year}년)는 ${YEAR_PLAIN[seunGroup]}로 읽혀요. 그 주제에 맞는 일부터 챙기면 흐름이 편해져요.`,
+        `올해는 '${YEAR_PLAIN[seunGroup]}'예요.${shiftNote}`,
+        [
+          "올해 목표를 1가지만 정하세요. 여러 개를 한 번에 잡으면 힘이 흩어져요.",
+          "분기마다 한 번, 지금 방향이 맞는지 짧게 점검하세요.",
+          "큰 결정 전에는 조건(돈·사람·시간)을 문서로 확인하세요."
+        ],
+        "좋은 해·나쁜 해로 단정할 수는 없어요. 같은 흐름도 어떻게 쓰느냐에 따라 달라져요.",
+        `${core.seun.note} ${currentDaeun ? currentDaeun.evaluation : ""} ${nextDaeun ? `다음 대운은 ${nextDaeun.ageFrom}세(${nextDaeun.yearFrom}년경)부터 ${nextDaeun.ganji}로 바뀝니다.` : ""}`,
+        [
+          chip(`올해 ${core.seun.ganji} · ${core.seun.stemSipsin}`, "올해 간지와 일간의 관계"),
+          ...currentDaeun ? [chip(`지금 구간 ${currentDaeun.ganji}`, `${currentDaeun.ageFrom}~${currentDaeun.ageTo}세`)] : []
         ]
-      };
+      );
     }
-    if (topic === "summary") {
-      const s = summaryOf(core);
-      return {
-        answer: guardrail + `${s.headline}의 명식입니다. ${s.points.join(" ")} 더 구체적으로는 재물, 직업, 관계, 건강 습관, 올해 흐름 중 하나로 좁혀 물어보면 근거를 골라 답할 수 있습니다.`,
-        topic,
-        chips: [
-          chip(core.gyeokguk.name, core.gyeokguk.basis),
-          chip(`신강약 ${core.strength.score}점`, core.strength.label),
-          chip(`용신 후보 ${core.yongsin.map((y) => y.element).join(" · ")}`, core.yongsin[0]?.reason ?? "")
-        ]
-      };
-    }
-    const section = byTopic(topic);
-    const paragraphs = section?.paragraphs ?? [];
-    return {
-      answer: guardrail + paragraphs.map((p) => p.text).join(" "),
-      topic,
-      chips: paragraphs.flatMap((p) => p.chips).slice(0, 4)
-    };
+    return make(
+      `당신은 ${GROUP_PLAIN[dominant]}이에요. 올해는 ${YEAR_PLAIN[seunGroup]}로 읽히니, 그 주제부터 챙기면 돼요.`,
+      `강점은 '${GROUP_PLAIN[dominant]}'라는 점이고, 올해의 주제는 '${YEAR_PLAIN[seunGroup]}'예요.${shiftNote} 돈·직업·관계·건강 중 하나로 좁혀 물어보면 더 구체적으로 답할 수 있어요.`,
+      [
+        "지금 가장 신경 쓰이는 주제 1가지를 골라 다시 물어보세요. 예: '올해 이직해도 될까요?'",
+        "올해 목표 1가지를 정하고, 이번 주에 할 작은 행동 1가지를 적어 보세요.",
+        `${ELEMENT_HABIT[lacking?.element ?? "토"]}부터 가볍게 시작해 보세요.`
+      ],
+      "전체 흐름만으로는 큰 결정을 내리기 어려워요. 주제를 좁히면 행동이 더 또렷해져요.",
+      summaryOf(core).points.join(" "),
+      [
+        chip(core.gyeokguk.name, core.gyeokguk.basis),
+        chip(`신강약 ${core.strength.score}점`, core.strength.label)
+      ]
+    );
   }
   function formatChart(core) {
     const pillarLabels = ["년주", "월주", "일주", "시주"];
@@ -2456,6 +2631,14 @@ function speech(title,body,eyebrow=""){return `<div class="speech">${mascot(76)}
 function badges(){return `<div class="badges"><span class="badge">누구나 환영</span><span class="badge mint">전부 무료</span><span class="badge sun">내 정보는 이 기기에만</span></div>`}
 function chipsHtml(chips){if(!chips||!chips.length)return"";return `<div class="evidence" aria-label="근거">${chips.map(c=>`<details><summary>${esc(c.label)}</summary><div class="detail">${esc(c.detail)}</div></details>`).join("")}</div>`}
 function parasHtml(paras){return (paras||[]).map(p=>`<div class="para">${esc(p.text)}${chipsHtml(p.chips)}</div>`).join("")}
+function askAnswerHtml(a){if(!a)return"";return `<div class="ask-answer" id="askAnswer" aria-live="polite">
+<p class="eyebrow">${esc(a.topicLabel||"전체 흐름")} 답변</p>
+<h3>한 줄 결론</h3><p class="ask-conclusion">${esc(a.conclusion)}</p>
+<h3>쉽게 말하면</h3><p class="ask-easy">${esc(a.easy)}</p>
+<h3>그래서 이렇게 해보세요</h3><ol class="action-list">${(a.actions||[]).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ol>
+<div class="notice warn ask-caution"><b>조심할 점</b><br>${esc(a.caution)}</div>
+<details class="ask-detail"><summary>왜 이렇게 봤는지 근거 보기</summary>
+${a.detail?`<p class="detail-text">${esc(a.detail)}</p>`:""}${chipsHtml(a.chips)}</details></div>`}
 function levelHtml(level){const cls=level==="순조로움"?"":level==="주의"?" low":" mid";return `<span class="level${cls}">${esc(level)}</span>`}
 function section(title,body,desc=""){return `<section class="section"><div class="section-head"><div><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:""}</div></div>${body}</section>`}
 function needProfile(title,desc){return `${speech(esc(title),esc(desc),"먼저 내 사주가 필요해요")}
@@ -2485,14 +2668,11 @@ ${speech("운세 놀이터에<br>오신 걸 환영해요","저는 안내 담당 
  <div class="field"><label for="entryCode">입장 코드</label>
  <input class="input" id="entryCode" autocomplete="off" placeholder="입장 코드를 입력하세요" style="text-align:center;font-size:19px;font-weight:900;letter-spacing:.12em">
  <p class="hint">초대받은 입장 코드를 정확히 입력해 주세요.</p></div>
- <div class="notice warn" style="margin:14px 0"><b>꼭 알아 두세요.</b> 단일 HTML 파일이라 입장 코드는 실제 보안 장치가 아닙니다. 파일을 가진 사람은 소스에서 코드를 확인할 수 있고, 링크를 아는 사람도 열 수 있어요. 개인정보를 지키는 용도로 믿지 마세요. 입력한 사주 정보는 서버로 전송되지 않고 각자 기기에만 저장됩니다.</div>
+ <div class="notice info" style="margin:14px 0">입력한 사주 정보와 기록은 이 기기에만 저장됩니다.</div>
  <div class="error" id="gateError" role="alert"></div>
  <button class="primary" type="submit" style="margin-top:14px">입장 코드로 들어가기</button>
 </form>
 ${section("입장하면 이런 메뉴가 있어요",funMenusHtml(),"입장 코드를 입력하면 아래 메뉴를 모두 이용할 수 있어요.")}
-<section class="section"><div class="card soft"><h2>파일 하나로 배포하고 싶다면</h2>
-<p class="muted">이 페이지는 서버 없이 동작하는 단일 HTML 파일입니다. GitHub를 처음 쓰는 분도 따라 할 수 있게, 파일 저장부터 무료 GitHub Pages 주소 만들기까지 순서대로 정리했어요.</p>
-<button class="secondary" data-go="deploy">GitHub 무료 호스팅 순서 보기</button></div></section>
 ${footerHtml()}`}
 function homeHtml(){
  const daily=core?Saju.dailyFortune(core,todayStr()):null;
@@ -2514,9 +2694,6 @@ function homeHtml(){
  ["해석은 근거 안에서만","해석 문장은 계산된 명식 데이터 안에서만 조립합니다. 문장마다 근거 칩을 붙여 왜 그렇게 읽는지 보여줘요."],
  ["내 정보는 내 기기에만","서버와 데이터베이스가 없어 입력값이 밖으로 전송되지 않습니다. 기록은 이 브라우저에만 저장돼요."]]
  .map(x=>`<div class="card"><h3>${x[0]}</h3><p class="muted" style="margin-bottom:0">${x[1]}</p></div>`).join("")}</div>`)}
- <section class="section"><div class="card soft"><h2>배포용 파일과 무료 호스팅</h2>
- <p class="muted">지금 보고 있는 페이지 전체가 HTML 파일 하나입니다. 파일을 내려받아 GitHub Pages에 올리면 친구에게 링크로 나눌 수 있어요.</p>
- <div class="btn-row"><button class="secondary" data-action="download-html">index.html 파일 내려받기</button><button class="secondary" data-go="deploy">GitHub 순서대로 보기</button></div></div></section>
  ${footerHtml()}`}
 function birthFormHtml(prefix,d,showNickname=true){return `<form class="card" id="${prefix}Form" data-prefix="${prefix}">
  ${showNickname?`<div class="field"><label for="${prefix}-nickname">닉네임 (선택)</label>
@@ -2584,14 +2761,15 @@ function chartHtml(){
  ${section("대운 흐름",`<div class="card"><p class="muted" style="margin-top:0">${esc(c.daeun.note)} 방향은 <b>${esc(c.daeun.direction)}</b>, 시작 나이는 <b>${c.daeun.startAge}세</b>입니다.${current?` 지금은 <b>${esc(current.ganji)} 대운</b> 구간이에요.`:""}</p>
  <div class="daeun-grid">${c.daeun.periods.map(p=>`<div class="daeun ${p.isCurrent?"current":""}"><span class="small">${p.ageFrom}~${p.ageTo}세 · ${p.yearFrom}년~</span><br><strong>${esc(p.ganji)} ${esc(p.hanja)}</strong>${p.isCurrent?' <span class="level">현재</span>':""}<p class="small">${esc(p.stemSipsin)} · ${esc(p.branchSipsin)}<br>${esc(p.evaluation)}</p></div>`).join("")}</div>
  <p class="small">올해 세운은 ${c.seun.year}년 ${esc(c.seun.ganji)}(${esc(c.seun.hanja)}), ${esc(c.seun.stemSipsin)}·${esc(c.seun.branchSipsin)}입니다. ${esc(c.seun.note)}</p></div>`)}
- ${section("근거 칩 해석",c.reading.map((r,i)=>`<details class="topic" ${i===0?"open":""}><summary><span>${esc(r.title)}</span><span class="small">${esc(r.topic)}</span></summary><div class="topic-body">${parasHtml(r.paragraphs)}</div></details>`).join(""),
- "칩을 누르면 그 문장의 계산 근거가 열립니다.")}
  <section class="section"><div class="card soft"><h2>임도사에게 물어보기</h2>
- <p class="small">명식 근거 안에서만 답합니다. 건강·법률·투자·합격 결과를 단정하지 않아요.</p>
- <form id="askForm"><label for="askQuestion">궁금한 점</label><textarea class="input" id="askQuestion" placeholder="예: 올해 이직을 고민 중인데 어떤 흐름을 봐야 할까요?"></textarea>
- <button class="primary" style="margin-top:12px">근거와 함께 답 듣기</button></form>
- ${state.askAnswer?`<div class="notice pink" style="margin-top:14px"><b>${esc(state.askAnswer.topic)}</b><p>${esc(state.askAnswer.answer)}</p>${chipsHtml(state.askAnswer.chips)}</div>`:""}
- </div></section>`}
+ <p class="small">어려운 용어 없이 답해요. 결론 먼저, 그다음 지금 해볼 행동 3가지를 알려드립니다. 건강·법률·투자·합격 결과는 단정하지 않아요.</p>
+ <form id="askForm"><label for="askQuestion">궁금한 점</label><textarea class="input" id="askQuestion" placeholder="예: 올해 이직을 고민 중인데 어떻게 하면 좋을까요?"></textarea>
+ <button class="primary" style="margin-top:12px">쉬운 말로 답 듣기</button></form>
+ ${askAnswerHtml(state.askAnswer)}
+ </div></section>
+ ${section("자세한 해석 보기",c.reading.map((r,i)=>`<details class="topic"><summary><span>${esc(r.title)}</span></summary><div class="topic-body">${parasHtml(r.paragraphs)}</div></details>`).join(""),
+ "여기는 근거를 자세히 보는 곳이에요. 어렵게 느껴지면 위 '임도사에게 물어보기'에서 쉬운 말로 답을 받아 보세요.")}
+`}
 function sajuHtml(){
  return `${speech("생년월일시를 알려주세요","양력·음력·윤달, 출생시간 모름, 경도 보정까지 골라 입력할 수 있어요. 정보는 이 기기 밖으로 나가지 않습니다.","내 사주")}
  <section class="section"><div class="card soft"><h2>바로 써보기 — 샘플 입력</h2>
@@ -2852,7 +3030,7 @@ function recordsHtml(){
  <p class="small">${esc(r.pillars)} · ${esc(r.createdAt)} 저장 · ${esc(scopeLabel[r.shareScope]||"나만 보기")}</p></div></div>
  <div class="field"><label for="scope-${r.id}">공유 범위 메모</label><select class="input" id="scope-${r.id}" data-record-scope="${r.id}">
  ${SHARE_SCOPES.map(s=>`<option value="${s[0]}" ${r.shareScope===s[0]?"selected":""}>${s[1]}</option>`).join("")}</select>
- <p class="hint">단일 HTML에서는 실제로 다른 사람에게 공유되지 않습니다. 나중에 공유 기능을 붙일 때 사용할 선택값이에요.</p></div>
+ <p class="hint">이 선택값만으로는 다른 사람에게 공유되지 않습니다. 기록은 이 기기에만 남아요.</p></div>
  <div class="btn-row"><button class="secondary" data-open-record="${r.id}">이 명식 열기</button>
  <button class="danger-btn" data-delete-record="${r.id}">기록 삭제</button></div></div>`).join("")}</div>`
  :`<div class="card"><h3>아직 저장한 기록이 없어요</h3><p class="muted">내 사주를 만든 뒤 “내 기록에 저장하기”를 누르면 여기에 쌓입니다.</p>
@@ -2863,46 +3041,17 @@ function recordsHtml(){
  <div class="btn-row"><button class="secondary" data-action="feedback-export">피드백 텍스트로 내려받기</button>
  <button class="secondary" data-action="feedback-copy">피드백 복사</button></div>`
  :`<div class="card"><p class="muted" style="margin:0">아직 피드백이 없습니다. 각 결과 화면 아래에서 남길 수 있어요.</p></div>`)}
- ${section("데이터 관리",`<div class="card"><p class="muted">브라우저를 바꾸거나 기록을 지우면 복구할 수 없습니다. 사용자 기록은 각자 기기에 따로 저장되며, 이 파일만으로는 한곳에 모이지 않습니다.</p>
+ ${section("데이터 관리",`<div class="card"><p class="muted">브라우저를 바꾸거나 기록을 지우면 복구할 수 없습니다. 사용자 기록은 각자 기기에 따로 저장되며 한곳에 모이지 않습니다.</p>
  <div class="btn-row"><button class="secondary" data-action="leave">입장 화면으로 돌아가기</button>
  <button class="danger-btn" data-action="reset-data">이 기기의 모든 기록 지우기</button></div></div>`)}
  ${footerHtml()}`}
-function deployHtml(){return `${speech("GitHub 무료 호스팅, 순서대로","컴퓨터를 잘 몰라도 괜찮아요. 파일 하나를 올리고 설정 두 곳만 누르면 친구에게 보낼 링크가 생깁니다.","배포 안내")}
- <section class="section"><div class="card soft"><h2>먼저 파일 준비하기</h2>
- <p class="muted">아래 버튼을 누르면 지금 페이지 전체가 <code>index.html</code> 파일 하나로 저장됩니다. 파일 이름은 반드시 영문 소문자 <code>index.html</code>이어야 GitHub가 첫 화면으로 알아봅니다.</p>
- <button class="primary" data-action="download-html">index.html 파일 내려받기</button>
- <p class="small">휴대폰에서 내려받으면 파일 앱이나 다운로드 폴더에 저장됩니다. GitHub 작업은 화면이 넓은 컴퓨터 브라우저에서 하면 훨씬 쉽습니다.</p></div></section>
- ${section("GitHub Pages에 올리는 순서",`<ol class="deploy-steps">
- <li><strong>GitHub 계정 만들기</strong><p>브라우저에서 <a href="https://github.com" target="_blank" rel="noopener">github.com</a>에 접속해 <b>Sign up</b>을 눌러 이메일·비밀번호·사용자 이름으로 가입합니다. 이미 계정이 있으면 <b>Sign in</b>으로 로그인하세요.</p><p>사용자 이름은 나중에 주소에 들어가니, 다른 사람에게 보여도 괜찮은 이름으로 정하세요.</p></li>
- <li><strong>새 저장소 만들기</strong><p>로그인 후 오른쪽 위 <b>+</b> 버튼을 누르고 <b>New repository</b>를 선택합니다.</p><p><b>Repository name</b>에는 예를 들어 <code>imdosa-unse</code>처럼 영문·숫자·하이픈만 써서 입력하세요. 한글과 띄어쓰기는 피하는 게 좋습니다.</p></li>
- <li><strong>공개 범위는 Public 선택</strong><p>무료 GitHub Pages는 기본적으로 <b>Public</b> 저장소에서 사용합니다. <b>Add a README file</b> 같은 추가 항목은 체크하지 않아도 됩니다.</p><p>아래쪽 <b>Create repository</b> 버튼을 눌러 저장소를 만듭니다.</p></li>
- <li><strong>index.html 파일 올리기</strong><p>새 저장소 화면에서 <b>uploading an existing file</b> 링크가 보이면 눌러 주세요. 보이지 않으면 위쪽 <b>Add file → Upload files</b>를 선택합니다.</p><p>내려받은 <code>index.html</code> 파일을 끌어다 놓거나, 파일 선택 창에서 골라 올립니다. 다른 파일은 필요 없습니다.</p></li>
- <li><strong>Commit changes 눌러 저장 확정</strong><p>파일이 목록에 보이면 아래쪽 초록색 <b>Commit changes</b> 버튼을 누릅니다. 이 버튼을 눌러야 실제로 저장됩니다.</p><p>저장소 첫 화면에 <code>index.html</code>이 보이면 업로드 성공입니다.</p></li>
- <li><strong>Settings에서 Pages 열기</strong><p>저장소 위쪽 메뉴에서 <b>Settings</b>를 누릅니다. 왼쪽 메뉴를 아래로 내려 <b>Pages</b>를 선택하세요.</p><p>Settings가 안 보이면 브라우저 창을 넓히거나, 저장소 주소 뒤에 <code>/settings/pages</code>를 붙여 접속해도 됩니다.</p></li>
- <li><strong>배포 방식 선택</strong><p><b>Build and deployment</b> 아래 <b>Source</b>에서 <b>Deploy from a branch</b>를 선택합니다.</p><p><b>Branch</b>는 <code>main</code>, 폴더는 <code>/ (root)</code>로 두고 <b>Save</b>를 누르세요.</p></li>
- <li><strong>1~10분 기다린 뒤 주소 확인</strong><p>같은 Pages 화면 위쪽에 “Your site is live at …” 같은 안내와 주소가 나타납니다. 처음에는 몇 분 걸릴 수 있어요.</p><div class="url-box">https://내아이디.github.io/저장소이름/</div><p>예를 들어 아이디가 <code>luckyday</code>, 저장소가 <code>imdosa-unse</code>이면 주소는 <code>https://luckyday.github.io/imdosa-unse/</code>입니다.</p></li>
- <li><strong>친구에게 링크 보내기</strong><p>주소를 복사해 카카오톡·메일·메신저로 보내면 됩니다. 친구는 앱 설치나 GitHub 가입 없이 링크만 눌러 사용할 수 있어요.</p><p>각 사용자의 사주 정보와 기록은 그 사람 기기에만 저장되고, 서로 보이지 않습니다.</p></li>
- </ol>`)}
- ${section("내용을 수정한 뒤 다시 올리는 법",`<div class="card"><ol style="line-height:1.8;padding-left:22px">
- <li>수정한 새 <code>index.html</code> 파일을 준비합니다.</li>
- <li>GitHub 저장소에서 <b>Add file → Upload files</b>를 누릅니다.</li>
- <li>같은 이름의 <code>index.html</code>을 올리고 <b>Commit changes</b>를 누릅니다.</li>
- <li>1~10분 뒤 링크를 새로고침합니다. 예전 화면이 보이면 브라우저 캐시 때문일 수 있으니, 강력 새로고침(Windows: Ctrl+F5, Mac: Cmd+Shift+R)을 해보세요.</li></ol></div>`)}
- ${section("꼭 알아둘 점",`<div class="grid grid2">
- <div class="card"><h3>주소를 아는 사람은 열 수 있어요</h3><p class="muted">입장 코드는 분위기용 입장 절차일 뿐 실제 보안이 아닙니다. Public 저장소에서는 누구나 파일 내용도 볼 수 있으니, 비밀번호나 개인정보를 파일 안에 적지 마세요.</p></div>
- <div class="card"><h3>기록은 한곳에 모이지 않아요</h3><p class="muted">서버가 없어 사용자 피드백과 기록을 자동으로 수집할 수 없습니다. 피드백을 모으려면 각자 기록 화면에서 복사해 보내 달라고 안내하세요.</p></div>
- <div class="card"><h3>파일만 보내도 동작해요</h3><p class="muted">인터넷이 없어도 <code>index.html</code> 파일을 브라우저로 열면 계산과 부적 만들기가 됩니다. 다만 메신저에서 파일을 바로 열면 일부 브라우저가 제한할 수 있어, 링크 배포가 더 편합니다.</p></div>
- <div class="card"><h3>주소가 안 열리면</h3><p class="muted">파일 이름이 정확히 <code>index.html</code>인지, Settings → Pages에서 Branch가 <code>main</code>과 <code>/ (root)</code>인지 확인하세요. 저장 직후에는 몇 분 기다리는 것도 필요합니다.</p></div>
- </div>`)}
- <section class="section"><button class="primary" data-action="enter">${state.entered?"운세 놀이터로 돌아가기":"입장 화면으로 돌아가기"}</button></section>
- ${footerHtml()}`}
 const VIEWS={home:homeHtml,saju:sajuHtml,daily:dailyHtml,year:yearHtml,funhub:()=>`${speech("재미 메뉴","지정일 운세부터 임도사 부적, MBTI·혈액형 번외까지 여기 다 모였어요.","가볍게 즐기는 번외 콘텐츠")}${section("재미 메뉴 고르기",funMenusHtml())}${footerHtml()}`,
-date:dateHtml,tojeong:tojeongHtml,gaeun:gaeunHtml,report:reportHtml,amulet:amuletHtml,fun:funHtml,compat:compatHtml,records:recordsHtml,deploy:deployHtml};
+date:dateHtml,tojeong:tojeongHtml,gaeun:gaeunHtml,report:reportHtml,amulet:amuletHtml,fun:funHtml,compat:compatHtml,records:recordsHtml};
 const NAV=[["home","홈","⌂"],["saju","내 사주","✦"],["daily","오늘","☀"],["year","내년","☾"],["funhub","재미","♧"],["records","기록","▣"]];
 function render(){
- $("#gate").hidden=state.entered||state.view==="deploy"&&!state.entered;
- $("#app").hidden=!state.entered&&state.view!=="deploy";
- if(!state.entered&&state.view!=="deploy"){$("#gate").innerHTML=gateHtml();return}
+ $("#gate").hidden=state.entered;
+ $("#app").hidden=!state.entered;
+ if(!state.entered){$("#gate").innerHTML=gateHtml();return}
  $("#view").innerHTML=(VIEWS[state.view]||homeHtml)();
  $("#bottomNav").innerHTML=NAV.map(n=>`<button type="button" class="nav-btn ${state.view===n[0]||(n[0]==="funhub"&&["date","tojeong","gaeun","report","amulet","fun","compat"].includes(state.view))?"active":""}" data-go="${n[0]}" aria-label="${n[1]}"><span class="nav-icon" aria-hidden="true">${n[2]}</span>${n[1]}</button>`).join("");
  window.scrollTo({top:0,behavior:"instant"});
@@ -2910,7 +3059,6 @@ function render(){
 function go(view){state.view=view;render()}
 function enter(view="home"){state.entered=true;store.set("entered-v2",true);go(view)}
 function requireEntry(){
- if(state.view==="deploy"){state.view="home";render()}
  const err=$("#gateError");
  if(err){err.textContent="먼저 입장 코드를 입력해 주세요. 코드가 맞으면 바로 들어갈 수 있어요.";err.classList.add("show")}
  const input=$("#entryCode");
@@ -2953,15 +3101,6 @@ async function shareText(title,text){
  if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e&&e.name==="AbortError")return}}
  await copyText(text,"공유 메뉴를 열 수 없어 내용을 복사했어요.");
 }
-function downloadHtml(){
- const clone=document.documentElement.cloneNode(true);
- const gate=clone.querySelector("#gate"),app=clone.querySelector("#app"),view=clone.querySelector("#view"),toastEl=clone.querySelector("#toast");
- if(gate){gate.hidden=false;gate.innerHTML=""} if(app)app.hidden=true; if(view)view.innerHTML="";
- if(toastEl){toastEl.className="toast";toastEl.textContent=""}
- const html="<!doctype html>\n"+clone.outerHTML;
- downloadBlob(new Blob([html],{type:"text/html;charset=utf-8"}),"index.html");
- toast("index.html 파일을 내려받았어요.");
-}
 function svgToPng(svg,name,cb){
  const xml=new XMLSerializer().serializeToString(svg);
  const url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));
@@ -2998,7 +3137,7 @@ function reportImage(){
 }
 document.addEventListener("click",async e=>{
  const goBtn=e.target.closest("[data-go]");
- if(goBtn){const v=goBtn.dataset.go;if(!state.entered&&v!=="deploy"){requireEntry();return}go(v);return}
+ if(goBtn){const v=goBtn.dataset.go;if(!state.entered){requireEntry();return}go(v);return}
  const seg=e.target.closest("[data-seg]");
  if(seg){const form=seg.closest("form"),prefix=form.id.replace("Form","");readBirthForm(prefix);
   const d=prefix==="main"?state.draft:state.compatDraft;d[seg.dataset.seg]=seg.dataset.value;render();return}
@@ -3046,7 +3185,6 @@ document.addEventListener("click",async e=>{
  const a=action.dataset.action;
  if(a==="enter"){if(state.entered)go("home");else requireEntry()}
  if(a==="sample-profile"){setSample("normal");try{saveProfileFromDraft();go("saju")}catch(err){toast(err.message)}}
- if(a==="download-html")downloadHtml();
  if(a==="save-record"&&chart){const rec={id:Date.now(),nickname:state.nickname,input:state.profileInput,shareScope:state.shareScope,
    headline:chart.summary.headline,pillars:chart.pillars.map(p=>p.unknown?"시주 미상":p.stem+p.branch).join(" · "),
    createdAt:new Date().toLocaleString("ko-KR")};state.records.unshift(rec);store.set("records",state.records);toast("내 기록에 저장했어요. 이 기기에만 남습니다.")}
@@ -3087,7 +3225,8 @@ document.addEventListener("submit",e=>{
   try{const other=computeProfile(d);state.compatResult=Saju.compatibility(core,other.core,state.nickname||"나",d.nickname||"상대");render()}
   catch(err){const box=$("#compatError");box.textContent=err.message;box.classList.add("show")}return}
  if(form.id==="askForm"){e.preventDefault();const q=$("#askQuestion").value.trim();
-  if(!q){toast("궁금한 점을 입력해 주세요.");return}state.askAnswer=Saju.askQuestion(core,q);render();return}
+  if(!q){toast("궁금한 점을 입력해 주세요.");return}state.askAnswer=Saju.askQuestion(core,q);render();
+  const ans=$("#askAnswer");if(ans)ans.scrollIntoView({behavior:"instant",block:"start"});return}
  if(form.id==="yearForm"){e.preventDefault();const y=Number($("#yearInput").value);
   if(y>=1920&&y<=2100){state.yearTarget=y;render()}else toast("연도는 1920~2100 사이로 입력해 주세요.");return}
  if(form.id==="dateForm"){e.preventDefault();state.dateTarget=$("#dateTarget").value||state.dateTarget;render();return}
