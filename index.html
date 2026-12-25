@@ -201,6 +201,189 @@ details.ask-detail .detail-text{color:var(--dim);font-size:13.5px;line-height:1.
   .slot-grid{grid-template-columns:repeat(2,1fr)}.kv{grid-template-columns:96px 1fr}
   .steps li{font-size:13px}
 }
+/* ===== 아기자기 확장: 표지·질문·로딩·결과·채팅 ===== */
+.hero-cover{position:relative;overflow:hidden;border-radius:34px;padding:26px 20px 22px;text-align:center;color:#34283d;
+  background:linear-gradient(180deg,#ffe9d6 0%,#ffe3ec 55%,#ffd9e6 100%);border:2px solid #f6c9d8;box-shadow:var(--shadow)}
+.hero-cover:before{content:"";position:absolute;inset:-40% -20% auto;height:120%;pointer-events:none;
+  background:repeating-conic-gradient(from -90deg at 50% 38%,rgba(255,196,86,.34) 0 7deg,transparent 7deg 16deg);
+  -webkit-mask-image:radial-gradient(circle at 50% 38%,#000 0 46%,transparent 72%);mask-image:radial-gradient(circle at 50% 38%,#000 0 46%,transparent 72%)}
+.hero-cover>*{position:relative;z-index:1}
+.hero-year{font-weight:900;letter-spacing:.14em;color:#a63d63;font-size:14px;margin:0}
+.hero-mascot{display:grid;place-items:center;margin:8px auto 2px;width:172px;height:172px;border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#fffdf7 0 58%,#ffe9c9 78%,#ffd9a8 100%);border:3px solid #fff;box-shadow:0 14px 30px rgba(190,90,110,.25)}
+.hero-mascot .mascot{width:134px;height:134px;filter:drop-shadow(0 8px 12px rgba(150,80,110,.25))}
+.quiz-wrap .mascot{width:104px;height:104px}
+.load-frame .mascot{width:128px;height:128px}
+.chat-ava .mascot{width:42px;height:42px}
+.floaty{animation:floaty 3.2s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.deco{position:absolute;z-index:0;opacity:.95;pointer-events:none}
+.name-tag{display:inline-block;background:#e94f7a;color:#fff;font-weight:900;font-size:13px;border-radius:999px;
+  padding:5px 14px;transform:rotate(-2deg);box-shadow:0 5px 12px rgba(233,79,122,.35);margin-bottom:-12px;position:relative;z-index:2}
+.greet-bubble{background:#fffdf4;border-radius:26px;padding:20px 16px 16px;font-size:19px;font-weight:850;line-height:1.5;
+  box-shadow:0 8px 20px rgba(190,90,110,.14);max-width:460px;margin:0 auto}
+.hero-title{font-size:clamp(27px,7.4vw,38px);line-height:1.28;margin:20px 0 6px;color:#34283d}
+.hero-sub{color:#7a5a6d;font-weight:700;margin:0;line-height:1.6}
+.hash-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.hash-tags span{background:#fff;color:#c9345f;font-weight:900;font-size:14px;border-radius:999px;padding:7px 14px;box-shadow:0 4px 10px rgba(190,90,110,.15)}
+.big-cta{width:100%;border:0;border-radius:999px;background:linear-gradient(135deg,#ff7096,#e94f7a);color:#fff;
+  padding:17px 20px;font-weight:900;font-size:17px;box-shadow:0 12px 24px rgba(233,79,122,.35);margin-top:18px}
+.big-cta:active{transform:translateY(1px)}
+.again-btn{border:0;background:transparent;color:#8a6a7a;font-weight:850;padding:10px;margin-top:4px}
+.profile-chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:14px 2px 0;font-size:13.5px;font-weight:800;color:var(--dim)}
+.profile-chips .pc{background:var(--surface);border:1.5px solid var(--border);border-radius:999px;padding:6px 12px;color:var(--text)}
+.profile-chips button{margin-left:auto}
+.greet-card{position:relative;background:var(--surface);border:2px solid var(--border);border-radius:26px;padding:26px 20px 20px;text-align:center;box-shadow:var(--shadow-sm);overflow:hidden}
+.greet-card .stamp{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:4px 14px;font-weight:900;font-size:13px;transform:rotate(-1.5deg)}
+.greet-card h2{font-size:25px;color:var(--accent-dark);margin:14px 0 4px}
+.greet-card .rule{width:44px;height:3px;border-radius:99px;background:var(--accent);margin:12px auto;opacity:.55}
+.greet-card p{font-size:16.5px;line-height:1.75;margin:0}
+.greet-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;color:var(--accent-dark);font-weight:900;font-size:21px}
+.story-card{background:var(--surface);border:1.5px solid var(--border);border-radius:26px;padding:22px 20px;box-shadow:var(--shadow-sm)}
+.story-card + .story-card{margin-top:14px}
+.story-kicker{font-size:13px;font-weight:900;color:var(--dim);margin:0 0 4px}
+.story-title{font-size:23px;line-height:1.4;margin:0 0 6px}
+.story-body{font-size:16px;line-height:1.85}
+.story-body p{margin:0 0 14px}.story-body p:last-child{margin-bottom:0}
+.story-body b.hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%);padding:0 2px}
+.mini-tags{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.mini-tags span{background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:850}
+.fortune-grid{display:grid;gap:14px}
+.fortune-card{border-radius:28px;padding:22px 20px;color:#34283d;border:2px solid rgba(255,255,255,.7);box-shadow:var(--shadow-sm)}
+.fortune-card .fc-head{display:flex;align-items:center;gap:12px}
+.fortune-card .fc-icon{width:52px;height:52px;border-radius:18px;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:26px;flex:0 0 auto}
+.fortune-card .fc-label{display:inline-block;background:rgba(52,40,61,.82);color:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:900}
+.fortune-card h3{font-size:21px;line-height:1.4;margin:12px 0 8px;color:#34283d}
+.fortune-card .fc-body{font-size:15.5px;line-height:1.8}
+.fortune-card .fc-body p{margin:0 0 11px}.fortune-card .fc-body p:last-child{margin-bottom:0}
+.fortune-card .action-list li{background:rgba(255,255,255,.68);font-size:14.5px}
+.fc-score{margin-left:auto;text-align:center;flex:0 0 auto}
+.fc-score b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;font-size:21px;color:#c9345f;border:3px solid rgba(233,79,122,.35)}
+.fc-score span{font-size:11px;font-weight:850;color:#7a5a6d}
+.tone-rose{background:linear-gradient(160deg,#ffe3ec,#fff0f4)} .tone-honey{background:linear-gradient(160deg,#fff0c9,#fff8e2)}
+.tone-sky{background:linear-gradient(160deg,#dcecff,#eef6ff)} .tone-minty{background:linear-gradient(160deg,#dcf5ea,#effaf3)}
+.tone-lilac{background:linear-gradient(160deg,#ece6ff,#f5f1ff)} .tone-peach{background:linear-gradient(160deg,#ffe6d5,#fff3e8)}
+.tone-gray{background:linear-gradient(160deg,#eceaf0,#f6f5f8)}
+.quiz-wrap{position:relative;overflow:hidden;border-radius:34px;padding:24px 18px 20px;color:#34283d;
+  background:linear-gradient(180deg,#fff1e8,#ffe3ec);border:2px solid #f6c9d8;box-shadow:var(--shadow)}
+.quiz-dots{display:flex;gap:6px;justify-content:center;margin:14px 0 18px}
+.quiz-dots i{width:34px;height:7px;border-radius:99px;background:rgba(233,79,122,.22)}
+.quiz-dots i.on{background:#e94f7a}
+.chat-bubble{background:#fff;border-radius:24px;border-bottom-left-radius:8px;padding:16px 18px;font-size:16.5px;
+  line-height:1.65;font-weight:700;box-shadow:0 6px 16px rgba(190,90,110,.13);max-width:88%;margin-bottom:10px}
+.chat-bubble.ask-q{font-size:18px;font-weight:900}
+.quiz-opts{display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin-top:14px}
+.quiz-opt{border:2px dashed rgba(233,79,122,.55);background:rgba(255,255,255,.85);color:#8a2c4c;border-radius:20px;
+  border-bottom-right-radius:8px;padding:12px 18px;font-weight:850;font-size:15.5px;text-align:left}
+.quiz-opt[aria-pressed="true"]{background:#e94f7a;border-style:solid;color:#fff}
+.quiz-opt:active{transform:scale(.98)}
+.load-wrap{position:relative;overflow:hidden;border-radius:34px;padding:30px 20px 26px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.load-winter{background:linear-gradient(180deg,#2e5d43,#1f4430)} .load-spring{background:linear-gradient(180deg,#f7a8c4,#e94f7a)}
+.load-summer{background:linear-gradient(180deg,#2f8fc4,#1d6fa8)} .load-autumn{background:linear-gradient(180deg,#c96a2e,#a34d1d)}
+.load-year{background:linear-gradient(180deg,#ffe9d6,#ffd9e6);color:#34283d;border:2px solid #f6c9d8}
+.load-frame{width:196px;height:196px;margin:16px auto;border-radius:44px;background:rgba(255,255,255,.92);
+  display:grid;place-items:center;box-shadow:0 16px 34px rgba(0,0,0,.22);border:4px solid rgba(255,255,255,.65)}
+.load-msg{font-size:20px;font-weight:900;line-height:1.5;margin:0;min-height:60px;display:grid;place-items:center}
+.load-bar{height:18px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;max-width:420px;margin:14px auto 8px;border:2px solid rgba(255,255,255,.6)}
+.load-year .load-bar{background:#fff;border-color:#f0b9cd}
+.load-bar i{display:block;height:100%;width:0;border-radius:99px;background:repeating-linear-gradient(90deg,#ff7096 0 14px,#e94f7a 14px 28px);transition:width .12s linear}
+.load-pct{font-weight:900;font-size:16px}
+.load-skip{margin-top:14px;border:2px solid rgba(255,255,255,.7);background:transparent;color:inherit;border-radius:999px;padding:9px 18px;font-weight:850}
+.load-year .load-skip{border-color:#e8a9c0;color:#a63d63}
+.score-hero{position:relative;overflow:hidden;border-radius:34px;padding:26px 20px 20px;text-align:center;color:#fff;box-shadow:var(--shadow)}
+.score-winter{background:linear-gradient(180deg,#2e5d43,#21472f)} .score-spring{background:linear-gradient(180deg,#f28bb4,#e94f7a)}
+.score-summer{background:linear-gradient(180deg,#35a0d8,#1d6fa8)} .score-autumn{background:linear-gradient(180deg,#d97c36,#a34d1d)}
+.score-device{width:190px;height:190px;margin:6px auto 4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffdf7,#ffe9c9);
+  display:grid;place-items:center;border:4px solid rgba(255,255,255,.75);box-shadow:0 16px 34px rgba(0,0,0,.25);color:#34283d}
+.score-device .sd-label{font-size:13px;font-weight:900;color:#a63d63;letter-spacing:.1em}
+.score-device .sd-num{font-size:64px;font-weight:900;line-height:1;color:#e94f7a}
+.score-device .sd-sub{font-size:12.5px;font-weight:800;color:#8a6a7a}
+.score-line{font-size:20px;font-weight:900;line-height:1.55;margin:16px auto 4px;max-width:520px}
+.score-who{opacity:.88;font-weight:700;font-size:14px;margin:0}
+.lucky-trio{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:22px;overflow:hidden;
+  border:1.5px solid var(--border);box-shadow:var(--shadow-sm);margin-top:14px}
+.lucky-trio>div{padding:16px 8px;text-align:center}
+.lucky-trio>div+div{border-left:1.5px solid var(--border)}
+.lucky-trio .lt-icon{font-size:21px}
+.lucky-trio .lt-label{display:block;font-size:12px;font-weight:850;color:var(--dim);margin-top:3px}
+.lucky-trio .lt-value{display:block;font-size:17px;font-weight:900;margin-top:3px;line-height:1.35}
+.el-bars{background:var(--surface);border:1.5px solid var(--border);border-radius:26px;padding:20px;box-shadow:var(--shadow-sm)}
+.el-row{display:grid;grid-template-columns:44px 1fr auto;gap:11px;align-items:center;margin-top:15px}
+.el-row:first-of-type{margin-top:8px}
+.el-dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;font-family:"Noto Serif KR",serif}
+.el-name{font-weight:850;font-size:14.5px}
+.el-track{height:14px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;display:flex;margin-top:5px}
+.el-track i{display:block;height:100%}
+.el-track .today{background:repeating-linear-gradient(45deg,rgba(167,139,250,.85) 0 7px,rgba(196,181,253,.85) 7px 14px)}
+.el-count{font-weight:850;color:var(--dim);font-size:14px;white-space:nowrap}
+.el-count b{color:var(--accent-dark)}
+.el-legend{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--dim);font-size:13px;font-weight:750;margin-top:16px}
+.el-legend i{width:34px;height:12px;border-radius:99px;background:repeating-linear-gradient(45deg,rgba(167,139,250,.85) 0 7px,rgba(196,181,253,.85) 7px 14px);display:inline-block}
+.ganji-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+.ganji-chip{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:12px 6px;text-align:center;box-shadow:var(--shadow-sm)}
+.ganji-chip .g-label{font-size:12px;font-weight:850;color:var(--dim)}
+.ganji-chip .g-hanja{display:flex;gap:5px;justify-content:center;margin-top:7px}
+.ganji-chip .g-hanja span{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-family:"Noto Serif KR",serif;font-weight:900;font-size:19px;color:#34283d}
+.ganji-chip .g-name{font-size:12.5px;font-weight:800;margin-top:7px;color:var(--dim)}
+.tip-grid{display:grid;gap:12px}
+.tip-card{background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:18px;box-shadow:var(--shadow-sm)}
+.tip-card h3{font-size:17px;display:flex;gap:9px;align-items:center}
+.tip-card .tip-big{font-size:21px;font-weight:900;color:var(--accent-dark);margin:10px 0 4px;line-height:1.45}
+.tip-card p{margin:8px 0 0;line-height:1.75;font-size:15px}
+.meal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meal-card{border-radius:24px;padding:18px;color:#34283d;border:2px solid rgba(255,255,255,.7)}
+.meal-card .meal-when{font-size:13px;font-weight:900;color:#7a5a6d}
+.meal-card .meal-name{font-size:19px;font-weight:900;line-height:1.45;margin:7px 0 6px}
+.meal-card p{margin:0;font-size:14px;line-height:1.7;color:#5d4a63}
+.band-title{border-radius:20px;padding:15px 18px;text-align:center;font-size:19px;font-weight:900;margin:30px 0 14px;color:#34283d}
+.band-pink{background:linear-gradient(90deg,#ffd9e6,#ffe9f0)} .band-honey{background:linear-gradient(90deg,#ffe9b8,#fff3d6)}
+.band-lilac{background:linear-gradient(90deg,#e2d9ff,#f0ebff)} .band-mint{background:linear-gradient(90deg,#c9f0dd,#e6f8ee)}
+.reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.reco-card{text-align:left;border:0;border-radius:26px;padding:20px 18px;color:#34283d;min-height:132px;display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-sm)}
+.reco-card .reco-icon{font-size:32px}
+.reco-card strong{font-size:17px;line-height:1.4}
+.reco-card span{font-size:13.5px;line-height:1.55;color:#5d4a63;font-weight:650}
+.month-best{outline:3px solid var(--accent);outline-offset:-3px}
+.chat-wrap{display:grid;gap:14px}
+.chat-row{display:flex;gap:9px;align-items:flex-start}
+.chat-row.me{justify-content:flex-end}
+.chat-ava{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;overflow:hidden}
+.chat-msg{background:var(--surface);border:1.5px solid var(--border);border-radius:22px;border-bottom-left-radius:8px;
+  padding:15px 17px;line-height:1.7;font-size:15.5px;max-width:88%;box-shadow:var(--shadow-sm)}
+.chat-row.me .chat-msg{background:var(--accent);border-color:var(--accent);color:#fff;border-radius:22px;border-bottom-right-radius:8px;font-weight:750}
+.chat-msg .ask-answer{margin-top:6px;border:0;padding:0;box-shadow:none;background:transparent}
+.ctx-card{background:var(--surface2);border:1.5px solid var(--border);border-radius:26px;padding:20px;box-shadow:var(--shadow-sm)}
+.ctx-progress{height:9px;border-radius:99px;background:var(--border);overflow:hidden;margin-bottom:14px}
+.ctx-progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.ctx-opts{display:grid;gap:9px;margin-top:14px}
+.ctx-opt{display:flex;align-items:center;gap:11px;text-align:left;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:18px;padding:14px 16px;font-weight:850;color:var(--text);font-size:15.5px}
+.ctx-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.ctx-opt .ctx-arrow{margin-left:auto;color:var(--dim)}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ask-chip{border:1.5px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:10px 15px;font-weight:800;font-size:14px}
+.ask-chip .rec{background:var(--accent);color:#fff;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:900;margin-right:6px}
+.ask-chip.pop{background:var(--accent);border-color:var(--accent);color:#fff}
+.chat-input{display:flex;gap:9px;align-items:flex-end;background:var(--surface);border:2px solid var(--border);border-radius:26px;padding:9px;box-shadow:var(--shadow-sm)}
+.chat-input textarea{flex:1;border:0;background:transparent;color:var(--text);resize:none;min-height:44px;max-height:120px;padding:10px 8px;line-height:1.55}
+.chat-input textarea:focus{outline:none}
+.chat-send{flex:0 0 auto;width:50px;height:50px;border-radius:50%;border:0;background:linear-gradient(135deg,#ff7096,var(--accent));color:#fff;font-size:20px;font-weight:900}
+.home-hero{margin-bottom:6px}
+.cta-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cta-card{text-align:left;border:0;border-radius:26px;padding:19px 17px;color:#34283d;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:5px;min-height:128px}
+.cta-card .cta-icon{font-size:30px}
+.cta-card strong{font-size:18px;line-height:1.35}
+.cta-card span{font-size:13.5px;line-height:1.55;color:#5d4a63;font-weight:650}
+.cta-card .cta-score{font-size:15px;font-weight:900;color:#c9345f}
+@media(max-width:430px){
+  .hero-mascot{width:148px;height:148px}.greet-bubble{font-size:17.5px}
+  .meal-grid,.reco-grid,.cta-duo{grid-template-columns:1fr}
+  .ganji-chips{gap:7px}.ganji-chip .g-hanja span{width:32px;height:32px;font-size:16px}
+  .fortune-card{padding:19px 16px}.story-card{padding:19px 16px}
+  .score-device{width:168px;height:168px}.score-device .sd-num{font-size:56px}
+  .chat-msg{max-width:92%}
+}
+@media(prefers-reduced-motion:reduce){.floaty{animation:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media print{.bottom-nav,.toast,.no-print{display:none!important}.wrap{padding-bottom:20px}body{background:#fff}}
 </style>
@@ -2600,7 +2783,8 @@ let state={
  tojeongYear:thisYear+1, compatDraft:Object.assign(defaultInput(),{nickname:""}), compatResult:null,
  taekilPurpose:"이사", taekilStart:todayStr(), taekilDays:30, taekilResult:null,
  amulet:Object.assign({wish:"로또 1등 당첨",phrase:"로또 1등 당첨",name:"",element:""},store.get("amulet",{})),
- askAnswer:null, message:""
+ askAnswer:null, message:"", life:Object.assign({status:"",love:"",focus:""},store.get("life",{})),
+ yearStep:"cover", yearQuizStep:0, dailyStep:"result", askStep:0, askShowPopular:false, askDraft:"", chat:[], _scrollTo:"", _scrollY:null
 };
 let core=null, chart=null;
 function computeProfile(input){
@@ -2674,19 +2858,140 @@ ${speech("운세 놀이터에<br>오신 걸 환영해요","저는 안내 담당 
 </form>
 ${section("입장하면 이런 메뉴가 있어요",funMenusHtml(),"입장 코드를 입력하면 아래 메뉴를 모두 이용할 수 있어요.")}
 ${footerHtml()}`}
+/* ===== 아기자기 확장 공통 ===== */
+const STEMS_KO="갑을병정무기경신임계",BRANCHES_KO="자축인묘진사오미신유술해";
+const STEM_HANJA="甲乙丙丁戊己庚辛壬癸",BRANCH_HANJA="子丑寅卯辰巳午未申酉戌亥";
+const ELS=["목","화","토","금","수"],EL_HANJA={목:"木",화:"火",토:"土",금:"金",수:"水"};
+const STEM_EL_IDX=[0,0,1,1,2,2,3,3,4,4];
+const BRANCH_MAIN_STEM=[9,4,0,1,4,2,3,4,6,7,4,8];
+const BRANCH_DIR=["북쪽","북동쪽","동북쪽","동쪽","동남쪽","남동쪽","남쪽","남서쪽","서남쪽","서쪽","서북쪽","북서쪽"];
+const ZODIAC=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+const STATUS_OPTS=[["student","학생이에요"],["jobseek","취업 준비 중이에요"],["employee","회사에 다녀요"],["freelance","프리랜서예요"],["business","내 사업을 해요"],["rest","쉬고 있어요"]];
+const LOVE_OPTS=[["solo","솔로예요"],["crush","마음 가는 사람이 있어요"],["dating","연애 중이에요"],["married","결혼했어요"],["private","말하기 싫어요"]];
+const FOCUS_OPTS=[["money","돈"],["work","일"],["love","연애"],["health","건강"],["people","인간관계"]];
+const optLabel=(opts,v)=>{const f=opts.find(o=>o[0]===v);return f?f[1]:""};
+function hashSeed(str){let h=2166136261;const s=String(str);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+function pickSeed(arr,seed){return arr[seed%arr.length]}
+function clampScore(n){return Math.max(38,Math.min(96,Math.round(n)))}
+function ganjiOfYear(y){const idx=((y-4)%60+60)%60;return{idx,stem:idx%10,branch:idx%12,name:STEMS_KO[idx%10]+BRANCHES_KO[idx%12],hanja:STEM_HANJA[idx%10]+BRANCH_HANJA[idx%12]}}
+function ganjiOfDay(dateStr){const[a,b]=[dateStr.split("-").map(Number),[2026,12,25]];
+ const diff=Math.round((Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(b[0],b[1]-1,b[2]))/86400000);
+ const idx=((9+diff)%60+60)%60;return{idx,stem:idx%10,branch:idx%12,name:STEMS_KO[idx%10]+BRANCHES_KO[idx%12],hanja:STEM_HANJA[idx%10]+BRANCH_HANJA[idx%12]}}
+function ganjiOfMonth(dateStr){const[y,m,d]=dateStr.split("-").map(Number);
+ const terms=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+ let branch=1,effYear=y;
+ for(const[tm,td,tb]of terms){if(m>tm||(m===tm&&d>=td))branch=tb}
+ if(m===1&&d<6){branch=0;effYear=y-1}
+ if(m<2||(m===2&&d<4))effYear=y-1;
+ const yStem=ganjiOfYear(effYear).stem;
+ const inStem=((yStem%5)*2+2)%10;
+ const offset=((branch-2)%12+12)%12;
+ const stem=(inStem+offset)%10;
+ return{stem,branch,name:STEMS_KO[stem]+BRANCHES_KO[branch],hanja:STEM_HANJA[stem]+BRANCH_HANJA[branch]}}
+function seasonOf(dateStr){const m=Number(dateStr.split("-")[1]);
+ if(m===12||m<=2)return{key:"winter",label:"겨울",deco:"❄",line:"눈송이처럼 차분하게, 오늘 기운을 모아볼게요"};
+ if(m<=5)return{key:"spring",label:"봄",deco:"✿",line:"꽃잎처럼 살랑, 오늘 기운을 펼쳐볼게요"};
+ if(m<=8)return{key:"summer",label:"여름",deco:"☀",line:"햇살처럼 쨍하게, 오늘 기운을 비춰볼게요"};
+ return{key:"autumn",label:"가을",deco:"🍂",line:"단풍처럼 곱게, 오늘 기운을 물들여볼게요"}}
+function sheepSvg(size=64){return `<svg width="${size}" height="${size*0.72}" viewBox="0 0 100 72" aria-hidden="true">
+<circle cx="30" cy="38" r="17" fill="#fff"/><circle cx="48" cy="30" r="19" fill="#fff"/><circle cx="66" cy="38" r="16" fill="#fff"/>
+<circle cx="42" cy="46" r="16" fill="#fff"/><circle cx="60" cy="47" r="15" fill="#fff"/>
+<ellipse cx="82" cy="36" rx="11" ry="9" fill="#c9a189"/><circle cx="85" cy="34" r="2" fill="#34283d"/>
+<path d="M34 58v9M62 58v9" stroke="#c9a189" stroke-width="5" stroke-linecap="round"/></svg>`}
+function pouchSvg(size=54){return `<svg width="${size}" height="${size}" viewBox="0 0 80 80" aria-hidden="true">
+<path d="M40 8c-5 6-5 10 0 15 5-5 5-9 0-15Z" fill="#e94f7a"/>
+<path d="M28 24h24l-4 8H32Z" fill="#c9345f"/>
+<path d="M32 32c-13 5-19 14-19 24 0 11 12 18 27 18s27-7 27-18c0-10-6-19-19-24Z" fill="#ff7096"/>
+<text x="40" y="60" text-anchor="middle" font-size="21" font-weight="900" fill="#fff" font-family="serif">福</text></svg>`}
+function sparkleSvg(size=26,color="#f5b942"){return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l3.5 12.5L36 18l-12.5 3.5L20 34l-3.5-12.5L4 18l12.5-3.5Z" fill="${color}"/></svg>`}
+const GROUP_PLAIN={비겁:"사람들과 나란히 움직일 때 힘이 붙는 쪽",식상:"생각을 말·글·결과물로 꺼낼 때 힘이 붙는 쪽",
+ 재성:"돈과 현실의 구조를 챙길 때 힘이 붙는 쪽",관성:"책임과 규칙이 또렷할 때 힘이 붙는 쪽",인성:"배우고 정리할 시간이 있을 때 힘이 붙는 쪽"};
+const GROUP_YEAR={비겁:{title:"내 몫을 또렷이 챙기는 해",hash:"#내자리찾기",scene:"혼자 끙끙대기보다, 믿을 만한 사람과 나란히 설 때 속도가 붙는 해예요. 다만 가까운 사이일수록 돈과 역할의 경계는 처음부터 또렷하게 정해 두는 게 서로 편해요."},
+ 식상:{title:"보여주는 만큼 열리는 해",hash:"#표현이열리는해",scene:"머릿속에만 있던 생각을 말과 글, 결과물로 꺼낼수록 기회가 따라오는 해예요. 완벽하게 다듬은 뒤 보여주려 하면 타이밍을 놓치니, 70%쯤 됐을 때 먼저 꺼내 놓고 반응을 보며 다듬는 방식이 잘 맞아요."},
+ 재성:{title:"현실의 틀이 단단해지는 해",hash:"#돈흐름점검",scene:"수입과 지출, 계약과 조건처럼 숫자로 보이는 것들이 눈에 들어오는 해예요. 막연히 열심히 하는 것보다 구조를 정리하는 쪽이 결과를 만들고, 작은 누수를 막는 일이 곧 큰돈을 지키는 일이 돼요."},
+ 관성:{title:"내 이름값이 올라가는 해",hash:"#자리잡는해",scene:"책임과 역할이 또렷해지고, 맡은 일을 해내는 모습이 평가로 이어지기 쉬운 해예요. 부담이 늘어나는 만큼 내 위치도 단단해지니, 성과를 기록으로 남겨 두면 연말에 그대로 무기가 돼요."},
+ 인성:{title:"뿌리가 깊어지는 해",hash:"#기반다지기",scene:"배우고 자격을 갖추고 문서를 정리하는 일이 길게 보면 가장 큰 이득이 되는 해예요. 당장 눈에 보이는 성과가 느리게 느껴질 수 있지만, 올해 쌓은 기반이 다음 몇 년의 속도를 결정해요."}};
+const STATUS_YEAR={student:"학생인 지금은 성적표보다 '무엇을 잘하는 사람인지'를 발견하는 해로 쓰면 좋아요. 동아리든 프로젝트든 결과물이 남는 활동을 하나 골라 끝까지 해보는 경험이, 졸업 뒤 선택지를 넓혀줘요.",
+ jobseek:"취업 준비 중이라면 올해는 지원 횟수보다 방향을 좁히는 게 먼저예요. 원하는 자리의 조건을 세 가지로 적어 두고, 그 조건에 맞는 곳에 힘을 모아 준비하면 소모가 줄고 합격에 가까워져요.",
+ employee:"회사에 다니는 지금은 '열심히 했다'를 '이만큼 해냈다'로 바꿔 보여주는 해예요. 맡은 일의 결과를 숫자와 사례로 모아 두면 평가 시즌에도, 다음 자리를 볼 때도 그대로 쓰여요.",
+ freelance:"프리랜서인 지금은 일감을 늘리는 것보다 단가와 조건을 정리하는 해로 쓰면 좋아요. 잘 맞는 클라이언트와의 관계를 깊게 만들고, 안 맞는 일은 정중히 거절하는 기준을 세우는 게 수입을 지켜요.",
+ business:"내 사업을 하는 지금은 매출을 키우는 일과 구조를 다지는 일을 나눠서 봐야 해요. 돈이 새는 구멍 하나를 막는 일이, 새 고객 열 명을 데려오는 일보다 클 때가 많거든요.",
+ rest:"쉬고 있는 지금은 조급해하지 않아도 되는 해예요. 몸과 마음의 리듬을 되찾고, 다음 방향을 천천히 고르는 시간이 오히려 다음 10년을 단단하게 만들어요. 작은 루틴 하나만 지켜도 충분해요."};
+const STATUS_WORK={student:"수업과 과제 사이에서 집중이 붙는 날이에요. 미뤄 둔 과제 하나를 끝내면 하루가 가벼워져요.",
+ jobseek:"지원서와 준비물을 다듬기 좋은 날이에요. 한 곳에 집중해서 완성도를 높여보세요.",
+ employee:"맡은 일의 마무리가 또렷해지는 날이에요. 성과를 짧게라도 기록해 두면 나중에 쓰여요.",
+ freelance:"클라이언트와의 약속과 조건을 확인하기 좋은 날이에요. 애매한 부분은 오늘 정리해 두세요.",
+ business:"매출과 비용의 흐름을 눈으로 확인하기 좋은 날이에요. 작은 누수 하나만 막아도 이득이에요.",
+ rest:"무리해서 속도를 내지 않아도 되는 날이에요. 작은 루틴 하나만 지키면 충분해요."};
+const LOVE_YEAR={solo:"솔로인 지금은 인연이 '갑자기'보다 '일상 속에서' 들어오는 흐름이에요. 자주 가는 곳, 취미 모임, 일로 만나는 사람처럼 반복해서 마주치는 자리에서 마음이 열리기 쉬워요. 소개를 받으면 일단 한 번은 나가보는 가벼움이 올해는 도움이 돼요.",
+ crush:"마음 가는 사람이 있다면 올해는 기다리기만 하기보다, 가볍게 말을 거는 횟수를 늘리는 쪽이 흐름에 맞아요. 큰 고백보다 일상적인 안부와 작은 챙김이 상대의 마음을 여는 열쇠가 돼요.",
+ dating:"연애 중이라면 올해는 설렘보다 신뢰가 깊어지는 해예요. 돈과 시간 쓰는 방식, 미래에 대한 생각을 솔직하게 나눠 두면 작은 오해가 큰 다툼으로 번지지 않아요.",
+ married:"결혼한 지금은 배우자와의 역할 분담과 돈 관리 방식을 다시 맞춰보기 좋은 해예요. 고마움을 말로 꺼내는 횟수가 늘수록 집안 공기가 부드러워져요.",
+ private:"연애 이야기는 접어두고, 올해는 내 마음이 편해지는 관계를 고르는 해로 봐도 좋아요. 나를 소모시키는 관계는 거리를 두고, 편안한 사람과의 시간을 늘리는 것만으로 충분해요."};
+const LOVE_DAY={solo:"새로운 만남보다, 이미 아는 사람과의 대화에서 마음이 움직이기 쉬운 날이에요. 가벼운 안부 한마디가 시작이 될 수 있어요.",
+ crush:"마음 가는 사람에게는 큰 말보다 짧고 따뜻한 한마디가 잘 닿는 날이에요. 답장을 재촉하지 않는 여유가 매력이 돼요.",
+ dating:"연인과는 사소한 일정 조율이 마음을 확인하는 날이에요. 고마움을 먼저 말하면 하루가 부드러워져요.",
+ married:"배우자와는 집안일과 돈 이야기를 차분히 나누기 좋은 날이에요. 작은 챙김이 큰 위로가 돼요.",
+ private:"오늘은 관계의 이름표보다 내 마음의 편안함을 먼저 챙기는 날이에요. 편한 사람과 편한 시간을 고르세요."};
+const FOCUS_YEAR={money:"가장 궁금한 돈 이야기는 뒤의 재물 복에서 자세히 풀어둘게요. 핵심만 먼저 말하면, 올해는 버는 힘보다 지키고 굴리는 구조가 결과를 가르는 해예요.",
+ work:"가장 궁금한 일 이야기는 뒤의 직업 복에서 자세히 풀어둘게요. 핵심만 먼저 말하면, 올해는 자리보다 '내 역할이 또렷한가'가 승부를 가르는 해예요.",
+ love:"가장 궁금한 연애 이야기는 뒤의 연애 복에서 자세히 풀어둘게요. 핵심만 먼저 말하면, 올해는 다가가는 방식이 결과를 바꾸는 해예요.",
+ health:"가장 궁금한 건강 이야기는 뒤의 건강 복에서 자세히 풀어둘게요. 핵심만 먼저 말하면, 올해는 무리한 확장보다 리듬을 지키는 쪽이 이기는 해예요.",
+ people:"가장 궁금한 인간관계 이야기는 뒤의 인간관계 복에서 자세히 풀어둘게요. 핵심만 먼저 말하면, 올해는 사람을 늘리기보다 곁에 둘 사람을 고르는 해예요."};
+const EL_INFO={
+ 목:{gem:"새싹을 품은 청옥",foods:["나물 비빔밥","청포도 샐러드","쑥국과 현미밥","상추쌈과 된장찌개"],items:["초록 노트","작은 화분","나무 책갈피","연두색 파우치"],
+   places:["나무 많은 공원 산책로","식물원 카페","강변 자전거길"],habit:"아침에 가볍게 걷고 새 계획 하나 세우기",
+   person:"새로운 길을 열어주는 선배나, 아이디어를 키워주는 동료",caution:"말만 앞서고 약속을 자꾸 미루는 사람"},
+ 화:{gem:"햇살을 머금은 홍옥",foods:["따뜻한 김치찌개","토마토 파스타","매콤한 떡볶이","구운 고구마와 우유"],items:["빨간 펜","따뜻한 머그컵","주황색 스카프","작은 촛불 조명"],
+   places:["햇빛 잘 드는 카페 창가","활기찬 시장 골목","전망 좋은 언덕"],habit:"햇빛 쬐며 몸을 따뜻하게 움직이고 사람 만나기",
+   person:"분위기를 밝혀주고 내 장점을 말로 꺼내주는 사람",caution:"감정을 급하게 몰아붙이고 결론을 재촉하는 사람"},
+ 토:{gem:"복을 담는 황옥",foods:["따뜻한 소고기 국밥","단호박죽","감자전과 막걸리 한 잔","영양밥과 나물 반찬"],items:["베이지색 가방","도자기 접시","노란색 메모지","튼튼한 텀블러"],
+   places:["조용한 전통 찻집","집 근처 단골 식당","넓은 광장의 벤치"],habit:"식사와 수면 시간을 일정하게 지키고 주변 정리하기",
+   person:"묵묵히 곁을 지켜주고 현실적인 조언을 해주는 사람",caution:"내 시간과 돈을 당연하게 쓰는 사람"},
+ 금:{gem:"달빛처럼 맑은 백옥",foods:["맑은 콩나물국","흰살생선 구이","두부 샐러드","배와 도라지차"],items:["은색 반지","흰 셔츠","금속 책갈피","깔끔한 다이어리"],
+   places:["조용한 서점","미술관 전시실","정돈된 도서관 자리"],habit:"할 일을 줄이고 기준을 정해 하나씩 마무리하기",
+   person:"기준이 분명하고 약속을 정확히 지키는 사람",caution:"말을 자꾸 바꾸고 책임을 남에게 미루는 사람"},
+ 수:{gem:"깊은 물을 닮은 청람석",foods:["미역국과 쌀밥","차가운 메밀국수","해물 칼국수","블루베리 요거트"],items:["남색 지갑","물병","검은색 볼펜","작은 수첩"],places:["강이나 호수가 보이는 자리","조용한 북카페","비 오는 날의 창가"],
+   habit:"충분히 쉬고 생각을 기록으로 정리하기",
+   person:"말없이 들어주고 흐름을 읽어주는 차분한 사람",caution:"비밀을 가볍게 옮기고 분위기를 흔드는 사람"}};
+function lifeChipsHtml(){const l=state.life;const parts=[];
+ if(l.status)parts.push(optLabel(STATUS_OPTS,l.status));
+ if(l.love)parts.push(optLabel(LOVE_OPTS,l.love));
+ if(l.focus)parts.push("궁금한 건 "+optLabel(FOCUS_OPTS,l.focus));
+ if(!parts.length)return"";
+ return `<div class="profile-chips">${parts.map(p=>`<span class="pc">${esc(p)}</span>`).join("")}</div>`}
+function foldedBasis(title,paras){return `<details class="ask-detail"><summary>${esc(title)}</summary>
+ ${paras.map(p=>`<p class="detail-text">${esc(p.text)}</p>${chipsHtml(p.chips)}`).join("")}</details>`}
 function homeHtml(){
- const daily=core?Saju.dailyFortune(core,todayStr()):null;
- const next=core?Saju.yearFortune(core,thisYear+1):null;
+ const daily=core?dailyModel(todayStr()):null;
  const menus=[["saju","내 사주","✦","tone-pink"],["daily","오늘 운세","☀","tone-sun"],["year","내년 "+(thisYear+1),"☾","tone-lav"],
- ["compat","궁합·택일","♥","tone-pink"],["funhub","재미 메뉴","♧","tone-mint"],["amulet","임도사 부적","福","tone-sun"],
+ [ "compat","궁합·택일","♥","tone-pink"],["ask","임도사에게","💬","tone-mint"],["amulet","임도사 부적","福","tone-sun"],
  ["fun","MBTI 번외","☺","tone-lav"],["records","내 기록","▣","tone-mint"]];
- return `${badges()}${speech(state.nickname?esc(state.nickname)+"님, 오늘도 운세 한 입 어때요?":"안녕! 임도사의 운세 놀이터예요",
- "계산은 꼼꼼히, 해석은 근거와 함께 읽어줄게요. 임도사의 행운 기원도 살짝 얹어서요.")}
+ const name=state.nickname?esc(state.nickname)+"님":"반가워요";
+ return `${badges()}
+ <div class="hero-cover home-hero">
+  <span class="deco" style="left:12px;top:16px">${sparkleSvg(24)}</span>
+  <span class="deco" style="right:16px;top:30px">${sparkleSvg(18,"#ff8fb2")}</span>
+  <span class="deco" style="left:6px;bottom:14px">${sheepSvg(74)}</span>
+  <span class="deco" style="right:12px;bottom:18px">${pouchSvg(52)}</span>
+  <p class="hero-year">임도사의 운세 놀이터</p>
+  <div class="hero-mascot floaty">${mascot(138)}</div>
+  <span class="name-tag">${name}</span>
+  <div class="greet-bubble">${state.nickname?esc(state.nickname)+"님, 오늘도 운세 한 입 어때요?":"안녕! 임도사예요. 운세 한 입 하실래요?"}</div>
+  <h1 class="hero-title">계산은 꼼꼼히,<br>해석은 쉬운 말로</h1>
+  <p class="hero-sub">내 사주부터 오늘·신년 운세, 궁합과 부적까지 전부 무료예요.</p>
+  <div class="hash-tags"><span>#전부무료</span><span>#쉬운말해석</span><span>#근거까지공개</span></div>
+ </div>
+ <div class="cta-duo">
+  <button type="button" class="cta-card tone-honey" data-go="daily"><span class="cta-icon">☀️</span>
+   <strong>오늘의 운세</strong>${daily?`<span class="cta-score">행운점수 ${daily.score}점</span><span>${esc(daily.line)}</span>`:`<span>행운점수와 오늘의 퀘스트, 뭐 먹지까지 한 번에 봐요.</span>`}</button>
+  <button type="button" class="cta-card tone-rose" data-go="year"><span class="cta-icon">🧧</span>
+   <strong>${thisYear+1} 신년운세</strong><span>표지부터 다섯 가지 복, 개운법까지 길게 풀어드려요.</span></button>
+ </div>
+ ${core?"":`<section class="section"><button class="primary" data-go="saju">내 사주 시작하기 (샘플로 먼저 보기 가능)</button></section>`}
  ${section("추천 메뉴",`<div class="card"><div class="menu-grid">${menus.map(m=>`<button type="button" class="menu-btn" data-go="${m[0]}"><span class="menu-icon ${m[3]}" aria-hidden="true">${m[2]}</span>${m[1]}</button>`).join("")}</div></div>`)}
- ${daily?`<section class="section"><button type="button" class="fun-card wide" data-go="daily"><span class="menu-icon tone-sun">☀</span><span><strong>오늘의 운세 · ${daily.date} · ${esc(daily.headline)}</strong><span class="desc">${esc(daily.areas[0].text)}</span></span></button></section>`
- :`<section class="section"><button class="primary" data-go="saju">내 사주 시작하기 (샘플로 먼저 보기 가능)</button></section>`}
- <section class="section"><button type="button" class="fun-card wide" data-go="year"><span class="menu-icon tone-lav">☾</span><span>
- <strong>내년 운세 · ${thisYear+1}년 세운</strong><span class="desc">${next?esc(next.headline):(thisYear+1)+"년, 내 명식에는 어떤 해로 들어올까요? 생년월일시를 한 번 입력하면 올해·내년 운세를 바로 볼 수 있어요."}</span></span></button></section>
+ <section class="section"><button type="button" class="fun-card wide" data-go="ask"><span class="menu-icon tone-mint">💬</span><span>
+  <strong>임도사에게 물어보기</strong><span class="desc">궁금한 건 뭐든 물어보세요. 횟수 제한 없이 무료로, 쉬운 말로 답해드려요.</span></span></button></section>
  ${section("재미 · 추천 메뉴 자세히 보기",funMenusHtml())}
  ${section("임도사가 지키는 약속",`<div class="grid grid2">${[
  ["계산은 꼼꼼히","년주는 입춘, 월주는 절입 시각으로 바뀝니다. 음력 윤달, 경도 보정, 야자시 경계를 경고로 알려줘요."],
@@ -2761,12 +3066,9 @@ function chartHtml(){
  ${section("대운 흐름",`<div class="card"><p class="muted" style="margin-top:0">${esc(c.daeun.note)} 방향은 <b>${esc(c.daeun.direction)}</b>, 시작 나이는 <b>${c.daeun.startAge}세</b>입니다.${current?` 지금은 <b>${esc(current.ganji)} 대운</b> 구간이에요.`:""}</p>
  <div class="daeun-grid">${c.daeun.periods.map(p=>`<div class="daeun ${p.isCurrent?"current":""}"><span class="small">${p.ageFrom}~${p.ageTo}세 · ${p.yearFrom}년~</span><br><strong>${esc(p.ganji)} ${esc(p.hanja)}</strong>${p.isCurrent?' <span class="level">현재</span>':""}<p class="small">${esc(p.stemSipsin)} · ${esc(p.branchSipsin)}<br>${esc(p.evaluation)}</p></div>`).join("")}</div>
  <p class="small">올해 세운은 ${c.seun.year}년 ${esc(c.seun.ganji)}(${esc(c.seun.hanja)}), ${esc(c.seun.stemSipsin)}·${esc(c.seun.branchSipsin)}입니다. ${esc(c.seun.note)}</p></div>`)}
- <section class="section"><div class="card soft"><h2>임도사에게 물어보기</h2>
- <p class="small">어려운 용어 없이 답해요. 결론 먼저, 그다음 지금 해볼 행동 3가지를 알려드립니다. 건강·법률·투자·합격 결과는 단정하지 않아요.</p>
- <form id="askForm"><label for="askQuestion">궁금한 점</label><textarea class="input" id="askQuestion" placeholder="예: 올해 이직을 고민 중인데 어떻게 하면 좋을까요?"></textarea>
- <button class="primary" style="margin-top:12px">쉬운 말로 답 듣기</button></form>
- ${askAnswerHtml(state.askAnswer)}
- </div></section>
+ <section class="section"><div class="card soft"><h2>💬 임도사에게 물어보기</h2>
+ <p class="small">채팅 화면에서 궁금한 점을 물어보세요. 횟수 제한 없이 무료이고, 어려운 용어 없이 결론과 행동 3가지를 알려드려요.</p>
+ <button type="button" class="primary" data-go="ask">채팅으로 질문하기</button></div></section>
  ${section("자세한 해석 보기",c.reading.map((r,i)=>`<details class="topic"><summary><span>${esc(r.title)}</span></summary><div class="topic-body">${parasHtml(r.paragraphs)}</div></details>`).join(""),
  "여기는 근거를 자세히 보는 곳이에요. 어렵게 느껴지면 위 '임도사에게 물어보기'에서 쉬운 말로 답을 받아 보세요.")}
 `}
@@ -2781,41 +3083,458 @@ function sajuHtml(){
  <div class="scope-grid">${SHARE_SCOPES.map(s=>`<button type="button" class="scope-btn" data-scope="${s[0]}" aria-pressed="${state.shareScope===s[0]}"><strong>${s[1]}</strong><span>${s[2]}</span></button>`).join("")}</div>
  <div class="btn-row"><button class="primary" data-action="save-record">내 기록에 저장하기</button><button class="secondary" data-go="report">보고서로 모아 보기</button></div></div></section>`+feedbackHtml("saju"):""}
  ${footerHtml()}`}
-function dailyHtml(){
- if(!core)return needProfile("오늘 운세","오늘 일진이 내 일간에게 어떤 기운으로 들어오는지 근거와 함께 읽어줄게요.");
- const r=Saju.dailyFortune(core,state.dailyDate);
- return `${speech("오늘 운세 한 입","날짜를 바꾸면 그날 일진으로 다시 계산합니다. 오늘·내일·지정일을 모두 볼 수 있어요.","일진 운세")}
- <section class="section"><div class="card"><div class="chips">
- <button class="chip-btn" data-daily-offset="0" aria-pressed="${state.dailyDate===todayStr()}">오늘</button>
- <button class="chip-btn" data-daily-offset="1" aria-pressed="${state.dailyDate===addDays(todayStr(),1)}">내일</button></div>
- <div class="field"><label for="dailyDate">날짜 직접 고르기</label><input class="input" type="date" id="dailyDate" value="${state.dailyDate}"></div></div></section>
- ${section(r.date+" · "+r.headline,`<div class="card"><p class="eyebrow">${esc(r.ganji)}(${esc(r.hanja)})일</p>
- <h2>천간은 ${esc(r.stemSipsin)}, 지지 본기는 ${esc(r.branchSipsin)}</h2>
- <p class="muted">아래 분야별 흐름은 일진 십신, 일지 합충, 용신 기운을 함께 본 결과입니다.</p></div>
- <div class="grid grid2" style="margin-top:12px">${r.areas.map(a=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3>${esc(a.label)}</h3>${levelHtml(a.level)}</div>
- <p class="para" style="margin-top:10px">${esc(a.text)}</p>${chipsHtml(a.chips)}</div>`).join("")}</div>`)}
- ${feedbackHtml("daily")}${footerHtml()}`}
-function yearHtml(){
- if(!core)return needProfile("올해·내년 운세","세운이 내 명식의 어느 자리를 건드리는지, 대운과 겹치는 지점까지 읽어줄게요.");
- const r=Saju.yearFortune(core,state.yearTarget);
- return `${speech(state.yearTarget+"년 운세","입춘부터 바뀌는 세운과 절입 기준 월운을 근거 칩과 함께 보여줍니다.","연도 운세")}
- <section class="section"><div class="card"><div class="chips">
- <button class="chip-btn" data-year="${thisYear}" aria-pressed="${state.yearTarget===thisYear}">올해 ${thisYear}년</button>
- <button class="chip-btn" data-year="${thisYear+1}" aria-pressed="${state.yearTarget===thisYear+1}">내년 ${thisYear+1}년</button></div>
+/* ===== 신년운세 ===== */
+function samjaeInfo(targetYear){
+ const birthBranch=core.pillars[0].branch;
+ const groups=[{members:[8,0,4],years:[2,3,4]},{members:[2,6,10],years:[8,9,10]},{members:[5,9,1],years:[11,0,1]},{members:[11,3,7],years:[5,6,7]}];
+ const g=groups.find(x=>x.members.includes(birthBranch));
+ const tb=ganjiOfYear(targetYear).branch;
+ const stage=g.years.indexOf(tb);
+ let nextStart=null;
+ for(let y=targetYear+1;y<targetYear+14;y++){if(ganjiOfYear(y).branch===g.years[0]){nextStart=y;break}}
+ return{birthBranch,zodiac:ZODIAC[birthBranch],inSamjae:stage>=0,stage:["들삼재","눌삼재","날삼재"][stage]||"",nextStart,
+  years:g.years.map(b=>BRANCHES_KO[b]).join("·")};
+}
+function yeokmaInfo(targetYear){
+ const map={8:2,0:2,4:2,2:8,6:8,10:8,5:11,9:11,1:11,11:5,3:5,7:5};
+ const yearBranch=core.pillars[0].branch,dayBranch=core.pillars[2].branch;
+ const yeokma=map[yearBranch],dayYeokma=map[dayBranch];
+ const tb=ganjiOfYear(targetYear).branch;
+ return{yeokma,dayYeokma,active:tb===yeokma||tb===dayYeokma,
+  natal:core.pillars.some(p=>p.branch===yeokma||p.branch===dayYeokma)};
+}
+function yearModel(){
+ const target=state.yearTarget;
+ const r=Saju.yearFortune(core,target),g=Saju.gaeun(core,todayStr());
+ const counts=Object.fromEntries(core.groupCounts.map(x=>[x.group,x.count]));
+ const dominant=[...core.groupCounts].sort((a,b)=>b.count-a.count)[0].group;
+ const period=core.daeun.periods.find(p=>target>=p.yearFrom&&target<=p.yearFrom+9)||core.daeun.periods[core.daeun.periods.length-1];
+ const goodMonths=r.months.filter(m=>m.level==="순조로움"),badMonths=r.months.filter(m=>m.level==="주의");
+ const seed=hashSeed(JSON.stringify(core.input)+target);
+ const gemMod={재성:"차곡차곡 쌓이는",관성:"자리를 빛내는",인성:"조용히 깊어지는",식상:"밖으로 반짝이는",비겁:"함께 빛나는"}[r.stemGroup];
+ const nobleBranches={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],8:[3,5],9:[3,5],7:[2,6]}[core.dayStem]||[0,8];
+ return{r,g,counts,dominant,period,goodMonths,badMonths,seed,target,
+  gem:gemMod+" "+EL_INFO[g.yongsinElement].gem,
+  samjae:samjaeInfo(target),yeokma:yeokmaInfo(target),nobleBranches,
+  strong:core.strength.score>=56,weak:core.strength.score<=44};
+}
+function yearCoverHtml(m){
+ const name=state.nickname||"손님";
+ return `<div class="hero-cover">
+  <span class="deco" style="left:10px;top:52px">${sheepSvg(66)}</span>
+  <span class="deco" style="right:12px;top:64px">${sheepSvg(52)}</span>
+  <span class="deco" style="left:18px;bottom:96px">${sparkleSvg(22)}</span>
+  <span class="deco" style="right:20px;bottom:120px">${pouchSvg(48)}</span>
+  <p class="hero-year">${m.target}년 ${esc(m.r.ganji)}년 · 신년운세</p>
+  <div class="hero-mascot floaty">${mascot(142)}</div>
+  <span class="name-tag">${esc(name)}님</span>
+  <div class="greet-bubble">${esc(name)}님, 새해 복<br>많이 받으세요!</div>
+  <h1 class="hero-title">${esc(GROUP_YEAR[m.r.stemGroup].title)}</h1>
+  <p class="hero-sub">${m.target}년의 복을 담은 원석은<br><b>${esc(m.gem)}</b>이에요.</p>
+  <div class="hash-tags"><span>${esc(GROUP_YEAR[m.r.stemGroup].hash)}</span><span>#${esc(m.g.yongsinElement)}기운충전</span><span>#${esc(m.r.stemSipsin)}의해</span></div>
+  <button type="button" class="big-cta" data-action="year-start">신년운세 무료로 보기 ›</button>
+  <div><button type="button" class="again-btn" data-action="year-result-direct">질문 건너뛰고 바로 결과 보기</button></div>
+ </div>
+ ${lifeChipsHtml()}
+ <section class="section"><div class="card soft"><h2>보기 전에 딱 세 가지만 물을게요</h2>
+ <p class="muted" style="margin-bottom:0">요즘 어떻게 지내는지, 마음 곁에 누가 있는지, 올해 가장 궁금한 게 뭔지 알려주면 그 상황에 맞춰 길게 풀어드려요. 전부 무료로 열려 있어요.</p></div></section>
+ ${footerHtml()}`;
+}
+const YEAR_QUIZ=[
+ {key:"status",q:"요즘 어떻게 지내고 있어요?",opts:STATUS_OPTS},
+ {key:"love",q:"마음 곁에는 누가 있어요?",opts:LOVE_OPTS},
+ {key:"focus",q:"올해 가장 궁금한 건 뭐예요?",opts:FOCUS_OPTS}];
+function yearQuizHtml(m){
+ const step=Math.min(state.yearQuizStep,2),item=YEAR_QUIZ[step];
+ return `<div class="quiz-wrap">
+  <span class="deco" style="right:14px;top:14px">${sheepSvg(58)}</span>
+  <p class="hero-year">${m.target}년 신년운세</p>
+  <div style="display:grid;place-items:center;margin:10px 0 4px">${mascot(104)}</div>
+  <div class="quiz-dots" aria-label="질문 ${step+1} / 3">${[0,1,2].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>
+  <div class="chat-bubble">신년운세를 보기 전에 몇 가지만 알려줄래요? 금방 끝나요.</div>
+  <div class="chat-bubble ask-q">${esc(item.q)}</div>
+  <div class="quiz-opts">${item.opts.map(o=>`<button type="button" class="quiz-opt" data-quiz="${item.key}" data-value="${o[0]}" aria-pressed="${state.life[item.key]===o[0]}">${esc(o[1])}</button>`).join("")}</div>
+  ${step>0?`<div style="margin-top:16px"><button type="button" class="ghost" data-action="year-quiz-back">‹ 이전 질문</button></div>`:""}
+ </div>${footerHtml()}`;
+}
+function loadingHtml(kind){
+ const isYear=kind==="year";
+ const season=seasonOf(state.dailyDate);
+ const cls=isYear?"load-year":"load-"+season.key;
+ const title=isYear?state.yearTarget+"년 신년운세":"오늘의 운세";
+ return `<div class="load-wrap ${cls}" role="status" aria-live="polite">
+  <span class="deco" style="left:16px;top:18px;font-size:26px">${isYear?"✦":season.deco}</span>
+  <span class="deco" style="right:18px;top:44px;font-size:20px">${isYear?"✦":season.deco}</span>
+  <span class="deco" style="left:24px;bottom:70px;font-size:20px">${isYear?"✦":season.deco}</span>
+  <span class="deco" style="right:26px;bottom:110px;font-size:26px">${isYear?"✦":season.deco}</span>
+  <p class="hero-year" style="${isYear?"":"color:#fff;opacity:.9"}">${title}</p>
+  <div class="load-frame"><div>${mascot(128)}</div></div>
+  <p class="load-msg" id="loadMsg">${isYear?"올해 기운을 모으는 중이에요…":esc(season.line)}</p>
+  <div class="load-bar"><i id="loadBar"></i></div>
+  <div class="load-pct"><span id="loadPct">0</span>%</div>
+  <button type="button" class="load-skip" data-action="load-skip">바로 보기</button>
+ </div>`;
+}
+let loadTimer=null;
+function startLoading(kind){
+ clearInterval(loadTimer);
+ const msgs=kind==="year"
+  ?["올해 기운을 모으는 중이에요…","제일 세게 터질 타이밍을 찾는 중이에요…","다섯 가지 복을 하나씩 여는 중이에요…","개운법까지 챙기는 중이에요…"]
+  :["오늘 일진을 읽는 중이에요…","행운점수를 세는 중이에요…","오늘의 퀘스트를 고르는 중이에요…","뭐 먹을지까지 챙기는 중이에요…"];
+ let pct=0;
+ const tick=()=>{
+  const bar=$("#loadBar"),pctEl=$("#loadPct"),msgEl=$("#loadMsg");
+  if(!bar){clearInterval(loadTimer);return}
+  pct=Math.min(100,pct+4+Math.floor(Math.random()*6));
+  bar.style.width=pct+"%";if(pctEl)pctEl.textContent=pct;
+  if(msgEl)msgEl.textContent=msgs[Math.min(msgs.length-1,Math.floor(pct/28))];
+  if(pct>=100){clearInterval(loadTimer);finishLoading(kind)}
+ };
+ loadTimer=setInterval(tick,85);tick();
+}
+function finishLoading(kind){
+ clearInterval(loadTimer);
+ if(kind==="year"){state.yearStep="result";if(state.view==="year")render()}
+ else{state.dailyStep="result";if(state.view==="daily")render()}
+}
+function fortuneCard(icon,label,title,bodyParas,actions,tone,score){
+ return `<article class="fortune-card ${tone}">
+  <div class="fc-head"><span class="fc-icon" aria-hidden="true">${icon}</span><span class="fc-label">${esc(label)}</span>
+  ${score?`<div class="fc-score"><b>${score}</b><span>복 점수</span></div>`:""}</div>
+  <h3>${esc(title)}</h3>
+  <div class="fc-body">${bodyParas.map(p=>`<p>${p}</p>`).join("")}</div>
+  ${actions&&actions.length?`<ol class="action-list" style="margin-top:14px">${actions.map(a=>`<li><span>${esc(a)}</span></li>`).join("")}</ol>`:""}
+ </article>`;
+}
+function yearResultHtml(m){
+ const name=state.nickname||"손님",l=state.life,r=m.r,g=m.g;
+ const areaScore=(base,bonus)=>clampScore(base+bonus+((m.seed>>3)%7)-3);
+ const loveScore=areaScore(64,(r.stemGroup==="재성"||r.branchGroup==="재성"?8:0)+(m.counts["재성"]>=2?5:0));
+ const moneyScore=areaScore(62,(r.stemGroup==="재성"?10:0)+(m.counts["재성"]>=2?6:0)+(m.strong?4:-2));
+ const workScore=areaScore(63,(r.stemGroup==="관성"||r.stemGroup==="식상"?9:0)+(m.counts["관성"]>=2?4:0));
+ const healthScore=areaScore(66,(m.badMonths.length>=3?-6:3));
+ const peopleScore=areaScore(64,(r.stemGroup==="비겁"?6:0)+(m.counts["비겁"]>=2?4:0));
+ const goodText=m.goodMonths.length?m.goodMonths.map(x=>x.label.split(" · ")[0]).join(", "):"뚜렷하게 몰린 달 없이 고른 편";
+ const badText=m.badMonths.length?m.badMonths.map(x=>x.label.split(" · ")[0]).join(", "):"크게 기우는 달은 없어요";
+ const el=EL_INFO[g.yongsinElement],lackEl=EL_INFO[g.lackingElement];
+ const food=pickSeed(el.foods,m.seed),item=pickSeed(el.items,m.seed>>2),place=pickSeed(el.places,m.seed>>4);
+ const nobleDir=m.nobleBranches.map(b=>BRANCH_DIR[b]).join("·");
+ const nobleZodiac=m.nobleBranches.map(b=>ZODIAC[b]+"띠").join("·");
+ const giEl=ELS[(ELS.indexOf(g.yongsinElement)+3)%5];
+ return `
+ <div class="hero-cover">
+  <span class="deco" style="left:10px;top:44px">${sheepSvg(62)}</span>
+  <span class="deco" style="right:12px;top:56px">${pouchSvg(46)}</span>
+  <p class="hero-year">${m.target}년 ${esc(r.ganji)}년의 복을 담은 원석</p>
+  <div class="hero-mascot floaty">${mascot(132)}</div>
+  <h1 class="hero-title">${esc(m.gem)}</h1>
+  <p class="hero-sub">${esc(GROUP_YEAR[r.stemGroup].title)} — ${esc(name)}님의 ${m.target}년이에요.</p>
+  <div class="hash-tags"><span>${esc(GROUP_YEAR[r.stemGroup].hash)}</span><span>#${esc(g.yongsinElement)}기운충전</span><span>#${esc(r.stemSipsin)}의해</span></div>
+ </div>
+ ${lifeChipsHtml()}
+ <section class="section"><div class="greet-card">
+  <span class="stamp">임도사의 새해 인사</span>
+  <h2>새해 복 많이 받으세요</h2>
+  <div class="rule"></div>
+  <p>${esc(name)}님, 임도사와 함께 맞는 ${m.target}년 ${esc(r.ganji)}년이에요.<br>
+  ${l.status?esc(optLabel(STATUS_OPTS,l.status))+"인 지금, ":""}올해는 ${esc(GROUP_YEAR[r.stemGroup].title.replace(/해$/,"해"))}로 읽혀요.
+  ${l.focus?"가장 궁금해하신 "+esc(optLabel(FOCUS_OPTS,l.focus))+" 이야기도 아래에 길게 풀어둘게요.":""} 곁에 복이 가득하길 바라요.</p>
+  <div class="greet-foot"><span>${sheepSvg(58)}</span><span>${m.target}</span><span>${sheepSvg(58)}</span></div>
+ </div></section>
+
+ <div class="band-title band-pink">🧧 ${esc(name)}님의 ${m.target}년 전체 흐름</div>
+ <div class="story-card">
+  <p class="story-kicker">${m.target}년 · ${esc(r.ganji)}(${esc(r.hanja)})년</p>
+  <h2 class="story-title">${esc(GROUP_YEAR[r.stemGroup].title)}</h2>
+  <div class="mini-tags"><span>#${esc(r.stemSipsin)}</span><span>#${esc(r.branchSipsin)}</span><span>#용신 ${esc(g.yongsinElement)} 기운</span></div>
+  <div class="story-body">
+   <p>쉽게 말하면 올해는 <b class="hl">${esc(GROUP_PLAIN[r.stemGroup])}</b>의 기운이 한 해를 이끄는 해예요. ${esc(GROUP_YEAR[r.stemGroup].scene)}</p>
+   ${l.status?`<p>${esc(STATUS_YEAR[l.status])}</p>`:""}
+   ${l.focus?`<p>${esc(FOCUS_YEAR[l.focus])}</p>`:""}
+   <p>큰 흐름으로 보면 지금은 ${m.period?`<b class="hl">${esc(m.period.ganji)} 대운</b>(${m.period.ageFrom}~${m.period.ageTo}세) 구간`:"대운 구간"}을 지나고 있어요. ${m.period?esc(m.period.evaluation):""} 여기에 올해의 기운이 얹히니, 큰 방향은 서두르지 말고 한 해의 사건은 ${esc(r.stemGroup)} 쪽에서 챙기는 방식이 잘 맞아요.</p>
+   <p>달력으로 보면 <b class="hl">${esc(goodText)}</b>에 흐름이 순조롭고, <b class="hl">${esc(badText)}</b>에는 속도보다 점검이 맞는 달이에요. 좋은 달에는 시작과 발표, 계약처럼 앞으로 나가는 일을 배치하고, 조심할 달에는 일정에 여유를 두고 숫자와 약속을 한 번 더 확인하세요.</p>
+   <p>${m.strong?"기운이 강한 편이라 올해 들어오는 일을 감당하고 쓸 힘이 충분해요. 다만 힘이 센 만큼 고집도 세지기 쉬우니, 가까운 사람의 조언을 한 번은 들어보는 여유가 복을 지켜요.":m.weak?"기운이 약한 편이라 올해는 혼자 다 짊어지기보다 돕는 사람과 환경, 루틴을 먼저 갖추는 순서가 맞아요. 도움을 받는 건 약한 게 아니라 올해의 전략이에요.":"기운이 한쪽으로 치우치지 않아 상황에 맞게 조절할 폭이 넓은 해예요. 들어오는 기운을 내 방식대로 골라 쓰는 유연함이 올해의 강점이에요."}</p>
+  </div>
+  ${foldedBasis("왜 이렇게 봤는지 근거 보기",[...r.relation,...r.daeunOverlap])}
+ </div>
+
+ <div class="band-title band-honey">🎁 ${m.target}년 다섯 가지 복</div>
+ <div class="fortune-grid">
+  ${fortuneCard("💗","연애 복",l.love==="dating"||l.love==="married"?"곁의 사람과 더 단단해지는 해":"일상 속에서 마음이 열리는 해",
+   [esc(LOVE_YEAR[l.love]||LOVE_YEAR.private),
+    `올해의 기운은 ${r.stemGroup} 쪽이라, 관계에서도 ${GROUP_PLAIN[r.stemGroup]}의 방식이 잘 통해요. 상대에게 맞추기만 하기보다 내 기준을 부드럽게 말하는 연습이 관계를 오래 가게 해요.`],
+   ["고마움과 서운함은 그날 안에 짧게 말로 꺼내기","좋은 달("+goodText+")에 데이트·모임·소개 자리 잡기","상대의 말에 바로 답하기보다 한 박자 듣고 답하기"],"tone-rose",loveScore)}
+  ${fortuneCard("💰","재물 복",r.stemGroup==="재성"?"돈의 흐름이 눈에 보이는 해":"구조를 다지면 돈이 따라오는 해",
+   [esc(r.areas[0].paragraphs[0].text),
+    `쉽게 말하면 올해 돈은 한 방보다 <b class="hl">새는 구멍을 막고 구조를 정리하는 쪽</b>에서 모여요. 고정지출과 구독, 보험과 대출 조건을 한 번 훑어보는 것만으로 연말 잔고가 달라질 수 있어요.`],
+   ["고정지출 목록을 적어 안 쓰는 것 3개 정리하기","큰 계약·투자는 숫자를 직접 확인하고 하루 자고 결정하기","좋은 달에 수입 구조를 넓히는 시도 배치하기"],"tone-honey",moneyScore)}
+  ${fortuneCard("🔥","직업 복",r.stemGroup==="관성"?"내 이름값이 올라가는 해":r.stemGroup==="식상"?"보여주는 만큼 인정받는 해":"내 강점이 쓰이는 자리를 찾는 해",
+   [esc(r.areas[1].paragraphs[0].text),
+    l.status?esc(STATUS_YEAR[l.status]):"올해는 맡은 일의 결과를 기록으로 남기는 습관이 커리어의 무기가 돼요."],
+   ["성과 3가지를 숫자와 사례로 정리해 두기","역할과 조건이 애매한 일은 시작 전에 기준 정하기","조심할 달("+badText+")에는 큰 결정 한 박자 늦추기"],"tone-sky",workScore)}
+  ${fortuneCard("🌿","건강 복","리듬을 지키면 기운이 차오르는 해",
+   [esc(r.areas[3].paragraphs[0].text),
+    `올해 나에게 맞는 기운은 <b class="hl">${esc(g.yongsinElement)} 기운</b>이에요. ${esc(el.habit)} 같은 작은 습관이 몸의 리듬을 잡아줘요. 부족한 ${esc(g.lackingElement)} 기운은 ${esc(lackEl.habit)}로 보태면 좋아요.`],
+   ["수면 시간 하나만은 일정하게 지키기","주 3회, 20분만 가볍게 걷기","피로가 쌓이면 일정부터 줄이고 쉬기"],"tone-minty",healthScore)}
+  ${fortuneCard("🤝","인간관계 복","곁에 둘 사람을 고르는 해",
+   [esc(r.areas[2].paragraphs[0].text),
+    `올해는 사람을 많이 늘리기보다 <b class="hl">편안하고 약속을 지키는 사람</b>과의 시간을 늘리는 쪽이 복이 돼요. 나를 소모시키는 관계는 정중하게 거리를 두는 것도 실력이에요.`],
+   ["고마운 사람에게 먼저 안부 건네기","돈과 역할이 얽힌 약속은 처음부터 또렷하게 정하기","불편한 부탁은 하루 생각하고 답하기"],"tone-lilac",peopleScore)}
+ </div>
+
+ <div class="band-title band-lilac">🗓️ 달마다 흐름 보기</div>
+ <div class="month-grid">${r.months.map(mo=>`<div class="month-card ${mo.level==="순조로움"?"month-best":""}">
+   <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>${esc(mo.label)}</b>${levelHtml(mo.level)}</div>
+   <p style="margin:9px 0"><b>${esc(mo.ganji)} ${esc(mo.hanja)}</b> · ${esc(mo.stemSipsin)} / ${esc(mo.branchSipsin)}</p>
+   <p class="small">${esc(mo.text)}</p>
+   <p class="small"><b>이달의 한 수:</b> ${mo.level==="순조로움"?"시작·발표·계약처럼 앞으로 나가는 일 배치하기":mo.level==="주의"?"일정에 여유 두고 숫자와 약속 한 번 더 확인하기":"하던 일을 다듬고 기록으로 남기기"}</p>
+   ${chipsHtml(mo.chips)}</div>`).join("")}</div>
+ <p class="small" style="margin-top:12px">절입 기준이라 양력 월과 며칠 차이가 날 수 있어요.</p>
+
+ <div class="band-title band-mint">🍀 ${m.target}년 개운법 묶음</div>
+ <div class="fortune-grid">
+  ${fortuneCard("🧿","삼재 확인",m.samjae.inSamjae?`올해는 ${m.samjae.stage}에 들어 있어요`:"올해는 삼재가 아니에요",
+   [m.samjae.inSamjae
+     ?`${esc(name)}님은 ${esc(m.samjae.zodiac)}띠라 ${esc(m.samjae.years)}년이 삼재 구간이고, ${m.target}년은 그중 ${esc(m.samjae.stage)}예요. 겁먹을 필요는 없어요. 삼재는 나쁜 일이 정해진다는 뜻이 아니라, 큰 결정과 무리한 확장을 한 박자 늦추고 점검에 무게를 두라는 신호로 읽으면 돼요.`
+     :`${esc(name)}님은 ${esc(m.samjae.zodiac)}띠라 삼재는 ${esc(m.samjae.years)}년에 들어오고, ${m.target}년은 그 구간이 아니에요. 다음 삼재는 ${m.samjae.nextStart}년부터예요. 올해는 삼재 걱정 없이, 하던 일을 이어 가며 다듬는 데 집중해도 좋아요.`],
+   m.samjae.inSamjae?["큰 계약·이사는 조건을 두 번 확인하기","건강검진과 보험 같은 점검 먼저 챙기기","무리한 확장보다 기반 다지기에 무게 두기"]:["올해 세운 목표를 달마다 나눠 실행하기","좋은 달에 중요한 일정 몰아 배치하기"],"tone-gray")}
+  ${fortuneCard("✈️","역마와 방향",m.yeokma.active?"움직일수록 기운이 도는 해":"자리에서 깊어지는 해",
+   [m.yeokma.active
+     ?`올해는 역마 기운이 건드려지는 해라, 이사·이동·여행·출장처럼 자리를 옮기는 일이 주제가 되기 쉬워요. 답답하게 갇혀 있던 기운은 ${esc(g.direction)} 쪽으로 움직일 때 시원하게 풀려요. ${esc(place)} 같은 곳에서 하루를 보내면 머리가 맑아져요.`
+     :`올해는 크게 움직이기보다 지금 자리에서 깊어지는 해예요. 그래도 가끔은 ${esc(g.direction)} 쪽으로 짧게 다녀오는 여행이 기운을 환기해줘요. ${esc(place)}에서 보내는 하루를 추천해요.`],
+   ["답답한 날엔 "+g.direction+" 쪽으로 짧게 걷기","여행은 좋은 달("+goodText+")에 잡기","이동이 많은 날은 일정에 여유 두기"],"tone-sky")}
+  ${fortuneCard("🎁","행운 음식·아이템",esc(food)+" 한 끼, "+esc(item)+" 하나",
+   [`올해 나에게 맞는 ${esc(g.yongsinElement)} 기운을 담은 음식은 <b class="hl">${esc(food)}</b>이에요. 돈 한 푼 들이지 않고도 기운을 보태는 공짜 액땜으로, 몸을 데우고 속을 편하게 하는 한 끼를 챙겨보세요.`,
+    `곁에 두면 좋은 아이템은 <b class="hl">${esc(item)}</b>이에요. 행운 색상은 ${esc(g.colors.join(" · "))}이고, 상징은 ${esc(g.symbol)}예요. 거창한 부적보다 매일 눈에 보이는 작은 물건이 마음을 잡아줘요.`],
+   ["행운 색상 소품 하나 곁에 두기","중요한 날 아침엔 "+food+" 챙겨 먹기"],"tone-honey")}
+  ${fortuneCard("💖","인생 귀인","앞길은 열어주고 뒤는 받쳐주는 사람",
+   [`올해 ${esc(name)}님의 귀인은 <b class="hl">${esc(el.person)}</b> 같은 사람이에요. 전통 해석으로는 ${esc(nobleZodiac)} 사람, 또는 ${esc(nobleDir)} 쪽에서 오는 인연이 도움을 주기 쉽다고 봐요.`,
+    `귀인은 거창하게 등장하지 않아요. 회의 자리에서 내 편을 들어주는 한마디, 계약 테이블에서 조건을 챙겨주는 태도처럼 작은 장면에서 알아보게 돼요. 도움을 받았으면 고마움을 바로 표현하세요. 그게 귀인을 곁에 머물게 해요.`],
+   ["도움받은 일은 그날 안에 고맙다고 말하기","조언을 구할 땐 질문을 구체적으로 준비하기"],"tone-rose")}
+  ${fortuneCard("🛡️","조심할 사람","내 공을 가로채려는 미소는 경계하기",
+   [`올해 조심할 사람은 <b class="hl">${esc(EL_INFO[giEl].caution)}</b> 같은 패턴을 보이는 사람이에요. 겉으로는 친한 척 다가와서 내 아이디어와 성과를 자기 것처럼 말하거나, 약속을 자꾸 흐리는 모습이 보이면 거리를 두는 게 좋아요.`,
+    `손절까지는 아니어도, 돈과 역할이 얽히는 일에서는 기록을 남기고 기준을 또렷하게 정하세요. 내 몫을 지키는 건 이기적인 게 아니라 올해의 복을 지키는 일이에요.`],
+   ["중요한 약속은 말로만 하지 말고 기록 남기기","내 성과를 회의·문서에서 먼저 밝혀 두기","불편한 부탁은 하루 생각하고 답하기"],"tone-gray")}
+ </div>
+
+ <div class="band-title band-pink">🌅 ${m.target}년, 이렇게 흘러가요</div>
+ <div class="story-card"><div class="story-body">
+  <p>${esc(name)}님의 ${m.target}년은 <b class="hl">${esc(m.gem)}</b>처럼, 처음엔 조용해 보여도 빛을 받을수록 또렷해지는 해예요. ${esc(GROUP_YEAR[r.stemGroup].scene)}</p>
+  <p>좋은 달인 ${esc(goodText)}에는 앞으로 나아가고, 조심할 달인 ${esc(badText)}에는 한 박자 쉬어 가세요. 그 리듬만 지켜도 한 해가 훨씬 수월해져요. ${l.focus?"가장 궁금해하신 "+esc(optLabel(FOCUS_OPTS,l.focus))+" 이야기도, 결국 이 리듬 안에서 풀려요.":""}</p>
+  <p>임도사가 응원할게요. 궁금한 게 생기면 언제든 물어보세요. 횟수 제한 없이, 쉬운 말로 답해드릴게요.</p>
+ </div>
+ <div class="btn-row">
+  <button type="button" class="primary" data-ask-preset="${m.target}년 운세에서 가장 조심할 건 뭐예요?">임도사에게 질문하기</button>
+  <button type="button" class="secondary" data-action="year-share">결과 공유하기</button>
+ </div>
+ <div class="btn-row">
+  <button type="button" class="secondary" data-action="year-again">질문 다시 답하기</button>
+  <button type="button" class="secondary" data-go="amulet">올해 부적 만들기</button>
+ </div></div>
+
+ <section class="section"><div class="card"><h2>다른 연도도 볼까요?</h2>
+ <div class="chips" style="margin-top:12px">
+  <button class="chip-btn" data-year="${thisYear}" aria-pressed="${state.yearTarget===thisYear}">올해 ${thisYear}년</button>
+  <button class="chip-btn" data-year="${thisYear+1}" aria-pressed="${state.yearTarget===thisYear+1}">내년 ${thisYear+1}년</button></div>
  <form id="yearForm" class="field"><label for="yearInput">다른 연도 보기</label>
- <div class="form-grid2"><input class="input" id="yearInput" inputmode="numeric" value="${state.yearTarget}"><button class="secondary" type="submit">이 연도로 보기</button></div></form></div></section>
- ${section(r.headline,`<div class="card"><p class="eyebrow">${r.year}년 ${esc(r.ganji)}(${esc(r.hanja)}) 세운</p>
- <h2>천간 ${esc(r.stemSipsin)}(${esc(r.stemGroup)}) · 지지 ${esc(r.branchSipsin)}(${esc(r.branchGroup)})</h2>
- <h3 style="margin-top:18px">내 명식과의 관계</h3>${parasHtml(r.relation)}
- <h3 style="margin-top:18px">대운과 겹치는 지점</h3>${parasHtml(r.daeunOverlap)}</div>`)}
- ${section("분야별 흐름",`<div class="grid grid2">${r.areas.map(a=>`<div class="card"><h3>${esc(a.label)}</h3><div style="margin-top:10px">${parasHtml(a.paragraphs)}</div></div>`).join("")}</div>`)}
- ${section("월별 흐름",`<div class="month-grid">${r.months.map(m=>`<div class="month-card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><b>${esc(m.label)}</b>${levelHtml(m.level)}</div>
- <p style="margin:9px 0"><b>${esc(m.ganji)} ${esc(m.hanja)}</b> · ${esc(m.stemSipsin)} / ${esc(m.branchSipsin)}</p>
- <p class="small">${esc(m.text)}</p>${chipsHtml(m.chips)}</div>`).join("")}</div>`,"절입 기준이라 양력 월과 며칠 차이가 날 수 있어요.")}
- ${section("조심할 점과 조언",`<div class="grid grid2"><div class="card"><h3>조심할 점</h3><div style="margin-top:10px">${parasHtml(r.caution)}</div></div>
- <div class="card"><h3>올해의 조언</h3><div style="margin-top:10px">${parasHtml(r.advice)}</div></div></div>
- <p class="small" style="margin-top:12px">${esc(r.note)}</p>`)}
- ${feedbackHtml("year")}${footerHtml()}`}
+ <div class="form-grid2"><input class="input" id="yearInput" inputmode="numeric" value="${state.yearTarget}"><button class="secondary" type="submit">이 연도로 보기</button></div></form>
+ <p class="small" style="margin-top:12px">${esc(r.note)}</p></div></section>
+ ${feedbackHtml("year")}${footerHtml()}`;
+}
+function yearHtml(){
+ if(!core)return needProfile("신년운세","세운이 내 명식의 어느 자리를 건드리는지, 다섯 가지 복과 개운법까지 길게 읽어줄게요.");
+ const m=yearModel();
+ if(state.yearStep==="quiz")return yearQuizHtml(m);
+ if(state.yearStep==="loading")return loadingHtml("year");
+ if(state.yearStep==="result")return yearResultHtml(m);
+ return yearCoverHtml(m);
+}
+/* ===== 오늘의 운세 ===== */
+function dailyModel(dateStr){
+ const r=Saju.dailyFortune(core,dateStr),g=Saju.gaeun(core,dateStr);
+ const day=ganjiOfDay(dateStr);
+ const stemSipsin=Saju.sipsinOf(core.dayStem,day.stem),branchSipsin=Saju.sipsinOf(core.dayStem,BRANCH_MAIN_STEM[day.branch]);
+ const dayBranch=core.pillars[2].branch;
+ const clash=Math.abs(day.branch-dayBranch)===6;
+ const harmony=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]].some(([a,b])=>(a===day.branch&&b===dayBranch)||(b===day.branch&&a===dayBranch));
+ const yongIdx=ELS.indexOf(g.yongsinElement);
+ const helps=STEM_EL_IDX[day.stem]===yongIdx,branchHelps=STEM_EL_IDX[BRANCH_MAIN_STEM[day.branch]]===yongIdx;
+ const seed=hashSeed(JSON.stringify(core.input)+dateStr);
+ const jitter=(salt)=>((seed>>salt)%9)-4;
+ const base=64+(helps?8:0)+(branchHelps?4:0)+(harmony?6:0)-(clash?10:0);
+ const groupBonus={비겁:0,식상:5,재성:5,관성:3,인성:5}[stemSipsin.group];
+ const scores={
+  vibe:clampScore(base+groupBonus+jitter(0)),
+  heart:clampScore(base+(harmony?7:0)-(clash?6:0)+(stemSipsin.group==="재성"||stemSipsin.group==="관성"?4:0)+jitter(3)),
+  work:clampScore(base+(stemSipsin.group==="관성"||stemSipsin.group==="인성"?9:stemSipsin.group==="식상"?6:0)+jitter(5)),
+  money:clampScore(base+(stemSipsin.group==="재성"?10:stemSipsin.group==="비겁"?-6:2)+jitter(7)),
+  energy:clampScore(base+(m=>m)(core.strength.score>=56?6:core.strength.score<=44?-3:2)-(clash?5:0)+jitter(9)),
+  focus:clampScore(base+(stemSipsin.group==="인성"?9:stemSipsin.group==="관성"?6:stemSipsin.group==="식상"?-2:2)+jitter(11)),
+  chem:clampScore(base+(harmony?8:0)-(clash?7:0)+(stemSipsin.group==="비겁"?5:0)+jitter(13))};
+ const score=clampScore(scores.vibe*0.3+scores.heart*0.15+scores.work*0.2+scores.money*0.1+scores.energy*0.1+scores.focus*0.05+scores.chem*0.1);
+ const lines={비겁:["혼자보다 나란히 설 때 힘이 붙는 날","내 몫은 또렷하게, 마음은 너그럽게"],
+  식상:["꺼내 보여주는 만큼 열리는 날","말 한마디가 기회를 데려오는 날"],
+  재성:["숫자를 보면 길이 보이는 날","작은 정리가 큰 이득이 되는 날"],
+  관성:["맡은 일을 해내면 이름값이 오르는 날","차분한 마무리가 신뢰를 만드는 날"],
+  인성:["배우고 정리하면 마음이 차오르는 날","조용한 시간이 내일의 무기가 되는 날"]};
+ const line=pickSeed(lines[stemSipsin.group],seed);
+ const el=EL_INFO[g.yongsinElement];
+ return{r,g,day,stemSipsin,branchSipsin,clash,harmony,helps,branchHelps,seed,scores,score,line,
+  luckyNumber:(seed%45)+1,luckyColor:pickSeed(g.colors,seed>>2),luckyItem:pickSeed(el.items,seed>>4),
+  dateStr,season:seasonOf(dateStr)};
+}
+function bandText(score,good,mid,low){return score>=75?good:score>=58?mid:low}
+function dailyHtml(){
+ if(!core)return needProfile("오늘 운세","오늘 일진이 내 일간에게 어떤 기운으로 들어오는지, 행운점수와 퀘스트까지 길게 읽어줄게요.");
+ if(state.dailyStep==="loading")return loadingHtml("daily");
+ const m=dailyModel(state.dailyDate),r=m.r,g=m.g,l=state.life;
+ const name=state.nickname||"손님";
+ const d=new Date(state.dailyDate+"T12:00:00");
+ const dateLabel=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+ const tomorrow=dailyModel(addDays(state.dailyDate,1));
+ const el=EL_INFO[g.yongsinElement],lackEl=EL_INFO[g.lackingElement];
+ const lunch=pickSeed(el.foods,m.seed>>6),dinner=pickSeed(lackEl.foods,m.seed>>8);
+ const place=pickSeed(el.places,m.seed>>10);
+ const dayElIdx=ELS.indexOf(chart.dayMaster.element);
+ const groupOfEl=(i)=>{const diff=((i-dayElIdx)%5+5)%5;return["비겁","식상","재성","관성","인성"][diff]};
+ const groupEasy={비겁:"나의 힘",식상:"표현과 활동",재성:"재물",관성:"일과 명예",인성:"배움과 귀인"};
+ const elRows=core.elementBalance.map((e,i)=>{
+  const today=(STEM_EL_IDX[m.day.stem]===i?2:0)+(STEM_EL_IDX[BRANCH_MAIN_STEM[m.day.branch]]===i?1:0);
+  const baseCount=Math.max(0,Math.round(e.percent/12));
+  return{...e,i,today,baseCount,group:groupOfEl(i)}});
+ const topEl=[...elRows].sort((a,b)=>(b.baseCount+b.today)-(a.baseCount+a.today))[0];
+ const period=core.daeun.periods.find(p=>p.isCurrent);
+ const seunG=ganjiOfYear(state.dailyDate<`${d.getFullYear()}-02-04`?d.getFullYear()-1:d.getFullYear());
+ const monthG=ganjiOfMonth(state.dailyDate);
+ const ganjiChip=(label,gg,tone)=>`<div class="ganji-chip"><div class="g-label">${label}</div>
+  <div class="g-hanja"><span style="background:${tone}">${gg.hanja[0]}</span><span style="background:${tone}">${gg.hanja[1]}</span></div>
+  <div class="g-name">${esc(gg.name)}</div></div>`;
+ const daeunG=period?{name:period.ganji,hanja:period.hanja}:{name:"-",hanja:"--"};
+ const quest=bandText(m.scores.vibe,
+  "오늘은 앞으로 나가는 일을 하나 골라 끝까지 밀어보세요. 시작이 곧 성과가 되는 날이에요.",
+  "오늘 가장 중요한 건 예상 못 한 변수 앞에서도 흔들리지 않는 평정심이에요. 급하게 결정하기보다 한 템포 쉬어가는 태도가 실수를 막아줘요.",
+  "오늘은 속도를 줄이고 지키는 날이에요. 큰 결정은 내일로 미루고, 작은 정리 하나로 하루를 단단하게 만드세요.");
+ return `
+ <div class="score-hero score-${m.season.key}">
+  <span class="deco" style="left:18px;top:20px;font-size:26px">${m.season.deco}</span>
+  <span class="deco" style="right:20px;top:52px;font-size:20px">${m.season.deco}</span>
+  <span class="deco" style="left:26px;bottom:150px;font-size:20px">${m.season.deco}</span>
+  <span class="deco" style="right:24px;bottom:170px;font-size:26px">${m.season.deco}</span>
+  <p class="score-who">${esc(name)}님 · ${dateLabel}</p>
+  <div class="score-device floaty"><div>
+   <div class="sd-label">오늘의 행운점수</div><div class="sd-num">${m.score}</div>
+   <div class="sd-sub">${esc(r.ganji)}일 · ${esc(m.stemSipsin.name)}의 날</div></div></div>
+  <p class="score-line">“${esc(m.line)}”</p>
+  <p class="score-who">— 임도사의 한마디</p>
+ </div>
+ <div class="lucky-trio">
+  <div><span class="lt-icon">🔢</span><span class="lt-label">행운 숫자</span><span class="lt-value">${m.luckyNumber}</span></div>
+  <div><span class="lt-icon">🎨</span><span class="lt-label">행운 색상</span><span class="lt-value">${esc(m.luckyColor)}</span></div>
+  <div><span class="lt-icon">🍀</span><span class="lt-label">행운 아이템</span><span class="lt-value">${esc(m.luckyItem)}</span></div>
+ </div>
+ <section class="section"><div class="card">
+  <div class="chips">
+   <button class="chip-btn" data-daily-offset="0" aria-pressed="${state.dailyDate===todayStr()}">오늘</button>
+   <button class="chip-btn" data-daily-offset="1" aria-pressed="${state.dailyDate===addDays(todayStr(),1)}">내일</button>
+   <button class="chip-btn" data-action="daily-share">공유하기</button></div>
+  <div class="field"><label for="dailyDate">날짜 직접 고르기</label><input class="input" type="date" id="dailyDate" value="${state.dailyDate}"></div>
+  <div class="field"><span class="label">지금 연애 상태를 알려주세요 <span class="muted">(선택하면 마음 이야기가 맞춰져요)</span></span>
+  <div class="chips">${LOVE_OPTS.map(o=>`<button type="button" class="chip-btn" data-life="love" data-value="${o[0]}" aria-pressed="${l.love===o[0]}">${esc(o[1])}</button>`).join("")}</div></div>
+  ${l.status?"":`<div class="field"><span class="label">요즘 어떻게 지내세요?</span>
+  <div class="chips">${STATUS_OPTS.map(o=>`<button type="button" class="chip-btn" data-life="status" data-value="${o[0]}" aria-pressed="${l.status===o[0]}">${esc(o[1])}</button>`).join("")}</div></div>`}
+ </div></section>
+
+ <div class="band-title band-lilac">🌈 오늘 들어오는 기운</div>
+ <div class="el-bars">
+  <h2 style="font-size:19px;text-align:center">오늘은 <span style="color:var(--accent-dark)">${esc(groupEasy[topEl.group])}</span> 기운이 제일 세게 들어와요</h2>
+  ${elRows.map(e=>`<div class="el-row">
+   <span class="el-dot" style="background:${ELEMENT_COLOR[e.element]}">${EL_HANJA[e.element]}</span>
+   <div><span class="el-name">${esc(groupEasy[e.group])}</span>
+   <div class="el-track"><i style="width:${Math.min(78,e.baseCount*16)}%;background:${ELEMENT_COLOR[e.element]}"></i>${e.today?`<i class="today" style="width:${e.today*13}%"></i>`:""}</div></div>
+   <span class="el-count">${e.baseCount}${e.today?` <b>+${e.today}</b>`:""}</span></div>`).join("")}
+  <div class="el-legend"><i></i> 빗금 부분이 오늘 들어오는 기운이에요</div>
+ </div>
+ <div class="ganji-chips">
+  ${ganjiChip("대운",daeunG,"#ffe9b8")}${ganjiChip("세운",seunG,"#ffd9e6")}
+  ${ganjiChip("월운",monthG,"#e2d9ff")}${ganjiChip("일운",m.day,"#dcecff")}
+ </div>
+
+ <div class="band-title band-pink">✨ 분야별 오늘 이야기</div>
+ <div class="fortune-grid">
+  ${fortuneCard("✨","오늘의 분위기",esc(m.line),
+   [`오늘은 ${esc(r.ganji)}일, 나에게는 ${esc(m.stemSipsin.name)}(${esc(m.stemSipsin.group)}) 기운으로 들어오는 날이에요. 쉽게 말하면 <b class="hl">${esc(GROUP_PLAIN[m.stemSipsin.group])}</b>의 방식이 잘 통하는 하루예요.`,
+    m.clash?"다만 오늘 지지가 내 생활 기반의 자리와 부딪혀서, 일정이 갑자기 바뀌거나 마음이 급해지기 쉬워요. 여유 시간을 미리 비워 두면 흔들림이 오히려 기회가 돼요.":m.harmony?"오늘 지지가 내 생활 기반의 자리와 붙어서, 가까운 사람과 호흡이 맞고 일이 부드럽게 굴러가기 쉬운 날이에요. 미뤄 둔 대화를 꺼내기 좋아요.":"큰 부딪힘 없이 지나가는 날이라, 평소 루틴을 지키는 것만으로 운이 만들어져요. 작은 일을 끝내는 성취감이 하루를 끌고 가요."],
+   null,"tone-rose",m.scores.vibe)}
+  ${fortuneCard("💗","마음·관계",m.scores.heart>=75?"마음이 잘 닿는 날":"한 박자 늦게 답하면 편한 날",
+   [esc(LOVE_DAY[l.love]||LOVE_DAY.private),
+    m.clash?"오늘은 사소한 말에서 부딪히기 쉬우니, 상대의 말에 바로 반응하기보다 한 박자 늦게 답하는 편이 관계를 지켜요. 내 주장을 세우기보다 상대의 입장을 먼저 들어보세요.":"오늘은 먼저 안부를 건네면 흐름이 부드러워지는 날이에요. 고마움을 말로 꺼내는 횟수가 관계를 단단하게 해요."],
+   null,"tone-rose",m.scores.heart)}
+  ${fortuneCard("🔥","일·성공",m.scores.work>=75?"마무리가 빛나는 날":"꼼꼼함이 성과를 지키는 날",
+   [l.status?esc(STATUS_WORK[l.status]):"맡은 일의 마무리가 또렷해지는 날이에요.",
+    m.stemSipsin.group==="관성"?"책임과 마감이 또렷해지는 날이라 미뤄 둔 일을 정리하기 좋아요. 문서와 계약 관련 사항은 두 번 확인하면 실수를 막을 수 있어요.":m.stemSipsin.group==="인성"?"배우고 정리하는 일에 집중이 붙는 날이에요. 문서·자격 관련 일을 챙기고, 배운 것을 기록으로 남기면 내일의 무기가 돼요.":m.stemSipsin.group==="식상"?"아이디어와 표현이 살아나는 날이라 결과물을 밖으로 내보내기 좋아요. 완벽보다 먼저 꺼내 놓고 반응을 보세요.":"새 일을 벌이기보다 진행 중인 일을 다듬는 쪽이 맞는 날이에요. 속도를 내기보다 실수를 줄이는 꼼꼼함이 성과를 지켜요."],
+   null,"tone-honey",m.scores.work)}
+  ${fortuneCard("💰","돈",m.scores.money>=75?"돈 흐름이 눈에 보이는 날":"지갑을 닫고 구조를 보는 날",
+   [m.stemSipsin.group==="재성"?"돈의 흐름이 눈에 보이는 날이라 수입·지출 구조를 점검하기 좋아요. 다만 기분이 좋아서 쓰는 돈이 늘 수 있으니, 큰 지출은 하루 자고 결정하세요.":m.stemSipsin.group==="비겁"?"공동 지출이나 빌려주는 돈에서 몫이 섞이기 쉬운 날이에요. 기준을 먼저 정하고, 애매한 돈 이야기는 기록을 남기세요.":"큰 결정보다 작은 정리가 맞는 날이에요. 충동 지출만 조심하면 잔고가 조용히 지켜져요."],
+   null,"tone-honey",m.scores.money)}
+  ${fortuneCard("🔋","에너지",m.scores.energy>=75?"기운이 차오르는 날":"충전이 먼저인 날",
+   [bandText(m.scores.energy,"에너지가 넘치는 날이에요. 다만 신경이 날카로워져 피로감이 쉽게 쌓일 수 있으니, 저녁에는 가벼운 스트레칭과 따뜻한 차 한 잔으로 긴장을 풀어주세요.","적당히 움직이고 적당히 쉬는 균형이 맞는 날이에요. 점심 뒤 짧은 산책이 오후의 기운을 살려줘요.","몸과 마음이 쉽게 지치는 날이에요. 무리한 외부 활동보다 내실을 다지는 시간을 갖고, 저녁에는 조용한 환경에서 하루를 정리하며 재충전하세요.")],
+   null,"tone-minty",m.scores.energy)}
+  ${fortuneCard("🧠","집중력",m.scores.focus>=75?"몰입이 잘 붙는 날":"정리와 복습이 맞는 날",
+   [bandText(m.scores.focus,"집중력이 또렷하게 붙는 날이에요. 가장 어려운 일을 오전에 배치하면 성과가 커져요.","집중력이 순간적으로 높아지지만 마음이 조급해지기 쉬워요. 새로운 내용을 무리하게 확장하기보다 지금까지 해온 것을 정리하고 복습하는 방식이 훨씬 유리해요.","한 가지에 깊이 몰입하기 어려운 날이에요. 할 일을 작게 쪼개고 하나씩 지워 나가는 방식이 답답함을 줄여줘요.")],
+   null,"tone-lilac",m.scores.focus)}
+  ${fortuneCard("🤝","사람 케미",m.scores.chem>=75?"말이 잘 통하는 날":"여유가 오해를 막는 날",
+   [m.harmony?"주변 사람들과의 소통에서 호흡이 맞는 날이에요. 미뤄 둔 대화를 꺼내거나, 도움을 청하기 좋은 타이밍이에요.":m.clash?"주변 사람들과의 소통에서 오해가 생기거나 의견 조율이 필요한 순간이 올 수 있어요. 내 생각만 고집하면 작은 트러블로 번질 수 있으니, 한 발짝 물러서서 상대의 속마음을 헤아려보세요.":"평소처럼 대하면 무난한 날이에요. 먼저 웃고 먼저 안부를 건네면 관계의 온도가 올라가요."],
+   null,"tone-minty",m.scores.chem)}
+ </div>
+
+ <div class="band-title band-pink">💬 나에게 딱 맞는 해결책</div>
+ <div class="fortune-grid">
+  ${fortuneCard("🎯","오늘의 퀘스트","오늘 딱 하나만 해낸다면",[esc(quest),
+    `행운 아이템 <b class="hl">${esc(m.luckyItem)}</b>을 곁에 두고, 행운 색상 ${esc(m.luckyColor)}을 한 군데만 포인트로 써보세요. 작은 상징이 마음을 잡아줘요.`],null,"tone-peach")}
+  ${fortuneCard("💖","오늘의 마음 이해하기","내 마음을 먼저 안아주는 시간",
+   [bandText(m.scores.energy,"오늘은 기운이 차오르는 만큼 마음도 바쁘게 움직여요. 잘하고 있다는 말을 스스로에게 먼저 건네주세요. 저녁에는 속도를 줄이고 편안한 밤을 채워봐요.","하루 동안 에너지가 빠르게 소모되면서 몸과 마음이 지칠 수 있어요. 무리한 외부 활동보다는 내실을 다지는 시간을 갖고, 저녁에는 조용한 환경에서 하루의 흐름을 차분히 정리하며 에너지를 재충전하는 방향으로 움직여봐요.","오늘은 마음이 쉽게 가라앉을 수 있는 날이에요. 그건 약해서가 아니라 쉬라는 신호예요. 따뜻한 음식과 이른 잠이 내일의 기운을 만들어요.")],null,"tone-rose")}
+  ${fortuneCard("🔮","오늘의 스포일러","내일은 이런 흐름이에요",
+   [`내일은 ${esc(tomorrow.r.ganji)}일, 행운점수 <b class="hl">${tomorrow.score}점</b>으로 읽혀요. “${esc(tomorrow.line)}” 원하는 대로 상황이 빠르게 풀리지 않더라도 너무 조급해할 필요는 없어요. 오늘은 성과를 크게 확장하기보다 현재의 자원을 잘 지키고 관리하는 데 집중할 때, 오히려 숨겨진 기회를 발견할 수 있을 거예요.`],null,"tone-lilac")}
+ </div>
+
+ <div class="band-title band-honey">🧧 임도사의 꿀팁 묶음</div>
+ <div class="tip-grid">
+  <div class="tip-card"><h3>⚡ 1분 행동</h3><p class="tip-big">${esc(pickSeed(["창문을 열고 깊게 세 번 숨 쉬기","책상 위 물건 다섯 개만 제자리로 돌려놓기","따뜻한 물 한 잔 천천히 마시기","어깨와 목을 1분만 풀어주기","오늘 할 일 세 가지만 적어 두기"],m.seed>>3))}</p>
+   <p>1분이면 충분해요. 작은 행동이 하루의 기운을 바꾸는 스위치가 돼요.</p></div>
+  <div class="tip-card"><h3>🍀 마음가짐</h3><p class="tip-big">${esc(bandText(m.scores.vibe,"기회가 오면 망설이지 말고 잡기","변화가 생겨도 속도를 줄이고 유연하게 대처하기","오늘은 지키는 것도 실력이라고 믿기"))}</p>
+   <p>오늘의 기운은 ${esc(m.stemSipsin.group)} 쪽이에요. ${esc(GROUP_PLAIN[m.stemSipsin.group])}의 태도가 하루를 편하게 해요.</p></div>
+  <div class="tip-card"><h3>🌈 행운 색상 · 숫자 · 아이템</h3>
+   <p class="tip-big">${esc(m.luckyColor)} · ${m.luckyNumber} · ${esc(m.luckyItem)}</p>
+   <p>오늘 나에게 맞는 ${esc(g.yongsinElement)} 기운에서 가져왔어요. 색상은 옷이나 소품 한 군데만, 숫자는 비밀번호 힌트처럼 가볍게, 아이템은 가방에 넣어 다니면 돼요.</p></div>
+  <div class="tip-card"><h3>🌿 오늘의 개운법</h3><p class="tip-big">${esc(el.habit)}</p>
+   <p>부족한 ${esc(g.lackingElement)} 기운은 ${esc(lackEl.habit)}로 보태면 균형이 잡혀요. 방향은 ${esc(g.direction)} 쪽이 좋아요.</p></div>
+ </div>
+ <div class="band-title band-lilac">🍽️ 오늘 뭐 먹지?</div>
+ <div class="meal-grid">
+  <div class="meal-card tone-honey"><div class="meal-when">🌮 점심 추천</div><div class="meal-name">${esc(lunch)}</div>
+   <p>${esc(g.yongsinElement)} 기운을 차분하게 보완해주는 한 끼예요. 속을 편하게 데우는 음식이 오후의 집중력을 지켜줘요.</p></div>
+  <div class="meal-card tone-lilac"><div class="meal-when">🍜 저녁 추천</div><div class="meal-name">${esc(dinner)}</div>
+   <p>부족한 ${esc(g.lackingElement)} 기운을 더해 지친 심신을 따뜻하게 북돋워주는 메뉴예요. 저녁은 천천히, 잘 씹어 드세요.</p></div>
+ </div>
+ <div class="tip-grid" style="margin-top:12px">
+  <div class="tip-card"><h3>📍 행운 장소</h3><p class="tip-big">${esc(place)}</p>
+   <p>번잡한 외부 기운을 차단하고 오늘의 에너지를 부드럽게 가라앉혀, 마음의 안정을 찾을 수 있는 공간이에요. ${esc(g.direction)} 쪽이면 더 좋아요.</p></div>
+  <div class="tip-card"><h3>👼 오늘의 귀인</h3><p class="tip-big">${esc(el.person)}</p>
+   <p>차분하게 대화를 나누는 자리나, 의견을 조율하는 순간에 그 사람이 보여요. 도움을 받았으면 고마움을 바로 표현하세요.</p></div>
+  <div class="tip-card"><h3>🤍 마지막 한마디</h3>
+   <p>${esc(name)}님, 오늘 하루 ${m.clash?"예고 없는 변화 속에서 바쁘게 달려오느라":"자기 자리에서 묵묵히 해내느라"} 고생 많았어요. ${esc(m.line)} — 그 한마디를 믿고, 저녁 시간만큼은 모든 긴장을 내려놓고 온전한 휴식에 집중하며 편안한 밤을 채워봐요. 내일도 임도사가 운세를 준비하고 기다릴게요.</p></div>
+ </div>
+
+ <div class="band-title band-mint">🎁 이런 운세는 어때요?</div>
+ <div class="reco-grid">
+  <button type="button" class="reco-card tone-rose" data-go="year"><span class="reco-icon">🧧</span><strong>${thisYear+1} 신년운세</strong><span>다섯 가지 복과 개운법까지 길게 풀어드려요. 전부 무료예요.</span></button>
+  <button type="button" class="reco-card tone-minty" data-go="compat"><span class="reco-icon">💞</span><strong>궁합 · 택일</strong><span>우리 사이는 몇 점? 잘 맞는 지점과 조율법까지 봐요.</span></button>
+  <button type="button" class="reco-card tone-honey" data-go="amulet"><span class="reco-icon">福</span><strong>임도사 부적 만들기</strong><span>이름과 소원을 담아 행운을 기원해 전달해요.</span></button>
+  <button type="button" class="reco-card tone-lilac" data-go="ask"><span class="reco-icon">💬</span><strong>임도사에게 물어보기</strong><span>궁금한 건 뭐든, 횟수 제한 없이 무료로 물어보세요.</span></button>
+ </div>
+ <section class="section"><button type="button" class="primary" data-action="daily-share">오늘 운세 공유하기</button></section>
+ ${feedbackHtml("daily")}${footerHtml()}`;
+}
 function dateHtml(){
  if(!core)return needProfile("내일·지정일 운세","면접·계약·여행처럼 중요한 날짜를 골라 그날의 흐름과 좋은 시간대를 볼 수 있어요.");
  const r=Saju.dateFortune(core,state.dateTarget,state.datePurpose);
@@ -3045,18 +3764,87 @@ function recordsHtml(){
  <div class="btn-row"><button class="secondary" data-action="leave">입장 화면으로 돌아가기</button>
  <button class="danger-btn" data-action="reset-data">이 기기의 모든 기록 지우기</button></div></div>`)}
  ${footerHtml()}`}
+/* ===== 임도사에게 물어보기 (채팅) ===== */
+const ASK_CONTEXT=[
+ {key:"love",q:"요즘 마음 곁에 누가 있어요?",opts:[["married","💍 배우자가 있어요"],["dating","💗 만나는 사람이 있어요"],["crush","✨ 마음 가는 사람이 있어요"],["solo","🌙 지금은 혼자예요"],["private","🙂 말하기 싫어요"]]},
+ {key:"status",q:"요즘 어떻게 지내고 있어요?",opts:STATUS_OPTS.map(o=>[o[0],"• "+o[1]])},
+ {key:"focus",q:"요즘 가장 마음 쓰이는 건 뭐예요?",opts:[["money","💰 돈"],["work","🔥 일"],["love","💗 연애"],["health","🌿 건강"],["people","🤝 인간관계"]]}];
+const ASK_POPULAR=["올해 이직을 고민 중인데 어떻게 하면 좋을까요?","돈이 모이는 시기는 언제예요?","저와 잘 맞는 사람은 어떤 사람이에요?","공부·자격 준비, 지금 시작해도 될까요?","내년 운세에서 가장 조심할 건 뭐예요?","제 성격의 강점은 뭐예요?"];
+function askRecommended(){
+ const l=state.life,rec=[];
+ if(l.focus==="money")rec.push("올해 돈 흐름을 어떻게 관리하면 좋을까요?");
+ if(l.focus==="work")rec.push(l.status==="jobseek"?"취업 준비, 어떤 방향으로 하면 좋을까요?":"지금 자리에서 인정받으려면 뭘 하면 좋을까요?");
+ if(l.focus==="love")rec.push(l.love==="solo"||l.love==="crush"?"좋은 인연은 언제쯤 올까요?":"우리 관계, 더 단단해지려면 뭘 하면 좋을까요?");
+ if(l.focus==="health")rec.push("요즘 피곤한데 생활 습관을 어떻게 바꾸면 좋을까요?");
+ if(l.focus==="people")rec.push("인간관계에서 자꾸 부딪히는데 어떻게 하면 좋을까요?");
+ rec.push("다음 달 운세는 어때요?","제 대운 흐름은 지금 어디쯤이에요?");
+ return rec.slice(0,3);
+}
+function askHtml(){
+ if(!core)return needProfile("임도사에게 물어보기","궁금한 점을 쉬운 말로 답해드려요. 먼저 내 사주가 필요해요.");
+ const name=state.nickname||"손님";
+ const step=state.askStep;
+ const ctx=step<3?ASK_CONTEXT[step]:null;
+ return `${speech("임도사에게 물어보기","궁금한 건 뭐든 물어보세요. 횟수 제한 없이 무료예요. 결론 먼저, 그다음 지금 해볼 행동을 알려드릴게요.","채팅 상담")}
+ <section class="section"><div class="chat-wrap" id="chatWrap">
+  <div class="chat-row"><span class="chat-ava">${mascot(42)}</span>
+   <div class="chat-msg">${esc(name)}님, 반가워요. ${esc(chart.dayMaster.label)}인 ${esc(name)}님의 명식을 보고 답할게요. 건강·법률·투자·합격 결과는 단정하지 않으니, 그 점만 참고해 주세요.</div></div>
+  ${ctx?`<div class="chat-row"><span class="chat-ava">${mascot(42)}</span>
+   <div class="ctx-card" style="flex:1;max-width:92%">
+    <div class="ctx-progress"><i style="width:${Math.round(step/3*100)}%"></i></div>
+    <p style="margin:0;line-height:1.65">${esc(name)}님과 더 잘 통하고 싶어서 몇 가지만 물어볼게요. 금방 끝나요.</p>
+    <p style="margin:12px 0 0;font-size:17px;font-weight:900">${esc(ctx.q)}</p>
+    <div class="ctx-opts">${ctx.opts.map(o=>`<button type="button" class="ctx-opt" data-ask-context="${ctx.key}" data-value="${o[0]}" aria-pressed="${state.life[ctx.key]===o[0]}">${esc(o[1])}<span class="ctx-arrow">›</span></button>`).join("")}</div>
+    <button type="button" class="ghost" data-action="ask-skip-context" style="margin-top:10px">건너뛰고 바로 질문하기</button>
+   </div></div>`
+  :`<div class="chat-row"><span class="chat-ava">${mascot(42)}</span>
+   <div class="chat-msg">좋아요, 이제 ${esc(name)}님 상황에 맞춰 답할게요.${lifeChipsHtml()} 아래 추천 질문을 눌러도 되고, 직접 적어 보내도 돼요.</div></div>`}
+  ${state.chat.map(msg=>msg.role==="me"
+    ?`<div class="chat-row me"><div class="chat-msg">${esc(msg.text)}</div></div>`
+    :`<div class="chat-row"><span class="chat-ava">${mascot(42)}</span><div class="chat-msg">${askAnswerHtml(msg.answer)}</div></div>`).join("")}
+  <div id="chatEnd"></div>
+ </div></section>
+ <section class="section">
+  <div class="ask-chips">
+   <button type="button" class="ask-chip pop" data-action="ask-popular">☰ 인기질문</button>
+   ${askRecommended().map(q=>`<button type="button" class="ask-chip" data-ask-chip="${esc(q)}"><span class="rec">추천</span>${esc(q)}</button>`).join("")}
+  </div>
+  ${state.askShowPopular?`<div class="card" style="margin-top:12px"><h3>인기질문</h3>
+   <div class="ask-chips" style="margin-top:11px">${ASK_POPULAR.map(q=>`<button type="button" class="ask-chip" data-ask-chip="${esc(q)}">${esc(q)}</button>`).join("")}</div></div>`:""}
+  <form id="askChatForm" class="chat-input" style="margin-top:14px">
+   <label class="sr-only" for="askChatInput" style="position:absolute;left:-9999px">질문 입력</label>
+   <textarea id="askChatInput" rows="1" placeholder="궁금한 점을 적어보세요. 예: 올해 이직해도 될까요?">${esc(state.askDraft||"")}</textarea>
+   <button type="submit" class="chat-send" aria-label="질문 보내기">➤</button>
+  </form>
+  <p class="small" style="margin-top:9px">질문은 횟수 제한 없이 무료예요. 답변은 전통 명리 해석의 참고이며, 중요한 결정은 직접 확인과 전문가 상담을 함께 보세요.</p>
+ </section>
+ ${footerHtml()}`;
+}
+function sendAsk(question){
+ const q=String(question||"").trim();if(!q||!core)return;
+ state.chat.push({role:"me",text:q});
+ state.chat.push({role:"dosa",answer:Saju.askQuestion(core,q)});
+ state.askDraft="";state._scrollTo="#chatEnd";
+ if(state.view!=="ask")state.view="ask";
+ render();
+}
 const VIEWS={home:homeHtml,saju:sajuHtml,daily:dailyHtml,year:yearHtml,funhub:()=>`${speech("재미 메뉴","지정일 운세부터 임도사 부적, MBTI·혈액형 번외까지 여기 다 모였어요.","가볍게 즐기는 번외 콘텐츠")}${section("재미 메뉴 고르기",funMenusHtml())}${footerHtml()}`,
-date:dateHtml,tojeong:tojeongHtml,gaeun:gaeunHtml,report:reportHtml,amulet:amuletHtml,fun:funHtml,compat:compatHtml,records:recordsHtml};
-const NAV=[["home","홈","⌂"],["saju","내 사주","✦"],["daily","오늘","☀"],["year","내년","☾"],["funhub","재미","♧"],["records","기록","▣"]];
+ask:askHtml,date:dateHtml,tojeong:tojeongHtml,gaeun:gaeunHtml,report:reportHtml,amulet:amuletHtml,fun:funHtml,compat:compatHtml,records:recordsHtml};
+const NAV=[["home","홈","⌂"],["saju","내 사주","✦"],["daily","오늘","☀"],["year","내년","☾"],["ask","질문","💬"],["funhub","재미","♧"]];
 function render(){
  $("#gate").hidden=state.entered;
  $("#app").hidden=!state.entered;
  if(!state.entered){$("#gate").innerHTML=gateHtml();return}
  $("#view").innerHTML=(VIEWS[state.view]||homeHtml)();
- $("#bottomNav").innerHTML=NAV.map(n=>`<button type="button" class="nav-btn ${state.view===n[0]||(n[0]==="funhub"&&["date","tojeong","gaeun","report","amulet","fun","compat"].includes(state.view))?"active":""}" data-go="${n[0]}" aria-label="${n[1]}"><span class="nav-icon" aria-hidden="true">${n[2]}</span>${n[1]}</button>`).join("");
+ $("#bottomNav").innerHTML=NAV.map(n=>`<button type="button" class="nav-btn ${state.view===n[0]||(n[0]==="funhub"&&["date","tojeong","gaeun","report","amulet","fun","compat","records"].includes(state.view))?"active":""}" data-go="${n[0]}" aria-label="${n[1]}"><span class="nav-icon" aria-hidden="true">${n[2]}</span>${n[1]}</button>`).join("");
+ if(state._scrollTo){const t=$(state._scrollTo);state._scrollTo="";if(t){t.scrollIntoView({behavior:"instant",block:"end"});return}}
+ if(state._scrollY!==null){const y=state._scrollY;state._scrollY=null;window.scrollTo({top:y,behavior:"instant"});return}
  window.scrollTo({top:0,behavior:"instant"});
 }
-function go(view){state.view=view;render()}
+function go(view){state.view=view;
+ if(view==="year"){state.yearStep="cover";state.yearQuizStep=0}
+ if(view==="daily"&&core){state.dailyStep="loading";render();startLoading("daily");return}
+ render()}
 function enter(view="home"){state.entered=true;store.set("entered-v2",true);go(view)}
 function requireEntry(){
  const err=$("#gateError");
@@ -3145,7 +3933,7 @@ document.addEventListener("click",async e=>{
  const scope=e.target.closest("[data-scope]");
  if(scope){state.shareScope=scope.dataset.scope;store.set("shareScope",state.shareScope);render();return}
  const daily=e.target.closest("[data-daily-offset]");
- if(daily){state.dailyDate=addDays(todayStr(),Number(daily.dataset.dailyOffset));render();return}
+ if(daily){state.dailyDate=addDays(todayStr(),Number(daily.dataset.dailyOffset));state.dailyStep="loading";render();startLoading("daily");return}
  const year=e.target.closest("[data-year]");if(year){state.yearTarget=Number(year.dataset.year);render();return}
  const dateOff=e.target.closest("[data-date-offset]");
  if(dateOff){state.dateTarget=addDays(todayStr(),Number(dateOff.dataset.dateOffset));render();return}
@@ -3181,9 +3969,31 @@ document.addEventListener("click",async e=>{
  if(delRecord){state.records=state.records.filter(x=>String(x.id)!==delRecord.dataset.deleteRecord);store.set("records",state.records);render();toast("기록을 삭제했어요.");return}
  const delFeedback=e.target.closest("[data-delete-feedback]");
  if(delFeedback){state.feedback=state.feedback.filter(x=>String(x.id)!==delFeedback.dataset.deleteFeedback);store.set("feedback",state.feedback);render();toast("피드백을 삭제했어요.");return}
+ const quizBtn=e.target.closest("[data-quiz]");
+ if(quizBtn){state.life[quizBtn.dataset.quiz]=quizBtn.dataset.value;store.set("life",state.life);
+  if(state.yearQuizStep<2){state.yearQuizStep++;render()}else{state.yearStep="loading";render();startLoading("year")}return}
+ const lifeBtn=e.target.closest("[data-life]");
+ if(lifeBtn){state.life[lifeBtn.dataset.life]=lifeBtn.dataset.value;store.set("life",state.life);state._scrollY=window.scrollY;render();return}
+ const ctxBtn=e.target.closest("[data-ask-context]");
+ if(ctxBtn){state.life[ctxBtn.dataset.askContext]=ctxBtn.dataset.value;store.set("life",state.life);state.askStep++;state._scrollY=window.scrollY;render();return}
+ const askChip=e.target.closest("[data-ask-chip]");
+ if(askChip){sendAsk(askChip.dataset.askChip);return}
+ const askPreset=e.target.closest("[data-ask-preset]");
+ if(askPreset){state.askDraft=askPreset.dataset.askPreset;go("ask");return}
  const action=e.target.closest("[data-action]");if(!action)return;
  const a=action.dataset.action;
  if(a==="enter"){if(state.entered)go("home");else requireEntry()}
+ if(a==="year-start"){state.yearStep="quiz";state.yearQuizStep=0;render()}
+ if(a==="year-result-direct"){state.yearStep="loading";render();startLoading("year")}
+ if(a==="year-quiz-back"){state.yearQuizStep=Math.max(0,state.yearQuizStep-1);render()}
+ if(a==="year-again"){state.yearStep="quiz";state.yearQuizStep=0;render()}
+ if(a==="load-skip"){finishLoading(state.view==="year"?"year":"daily")}
+ if(a==="ask-skip-context"){state.askStep=3;state._scrollY=window.scrollY;render()}
+ if(a==="ask-popular"){state.askShowPopular=!state.askShowPopular;state._scrollY=window.scrollY;render()}
+ if(a==="daily-share"&&core){const m=dailyModel(state.dailyDate);
+  await shareText("오늘의 운세",`[임도사 운세 놀이터] ${state.dailyDate} 오늘의 운세\n행운점수 ${m.score}점 · ${m.line}\n행운 숫자 ${m.luckyNumber} · 행운 색상 ${m.luckyColor} · 행운 아이템 ${m.luckyItem}`)}
+ if(a==="year-share"&&core){const m=yearModel();
+  await shareText(state.yearTarget+"년 신년운세",`[임도사 운세 놀이터] ${state.yearTarget}년 신년운세\n${m.gem}\n${GROUP_YEAR[m.r.stemGroup].title} ${GROUP_YEAR[m.r.stemGroup].hash}`)}
  if(a==="sample-profile"){setSample("normal");try{saveProfileFromDraft();go("saju")}catch(err){toast(err.message)}}
  if(a==="save-record"&&chart){const rec={id:Date.now(),nickname:state.nickname,input:state.profileInput,shareScope:state.shareScope,
    headline:chart.summary.headline,pillars:chart.pillars.map(p=>p.unknown?"시주 미상":p.stem+p.branch).join(" · "),
@@ -3201,11 +4011,11 @@ document.addEventListener("click",async e=>{
  if(a==="feedback-export"||a==="feedback-copy"){const text=state.feedback.map(f=>`[${f.createdAt}] ${f.topic} · ${f.rating}\n${f.text}`).join("\n\n");
   if(a==="feedback-export")downloadBlob(new Blob([text],{type:"text/plain;charset=utf-8"}),"임도사-피드백.txt");else await copyText(text,"피드백을 복사했어요.")}
  if(a==="leave"){state.entered=false;state.view="home";store.set("entered-v2",false);render()}
- if(a==="reset-data"){if(action.dataset.armed==="1"){["entered","entered-v2","nickname","draft","profileInput","shareScope","records","feedback","fun","amulet"].forEach(k=>store.remove(k));location.reload()}else{action.dataset.armed="1";action.textContent="정말 모두 지울까요? 한 번 더 누르세요";toast("삭제하려면 버튼을 한 번 더 눌러 주세요.")}}
+ if(a==="reset-data"){if(action.dataset.armed==="1"){["entered","entered-v2","nickname","draft","profileInput","shareScope","records","feedback","fun","amulet","life"].forEach(k=>store.remove(k));location.reload()}else{action.dataset.armed="1";action.textContent="정말 모두 지울까요? 한 번 더 누르세요";toast("삭제하려면 버튼을 한 번 더 눌러 주세요.")}}
 });
 document.addEventListener("change",e=>{
  const el=e.target;
- if(el.id==="dailyDate"){state.dailyDate=el.value||todayStr();render()}
+ if(el.id==="dailyDate"){state.dailyDate=el.value||todayStr();state.dailyStep="loading";render();startLoading("daily")}
  if(el.dataset&&el.dataset.recordScope){const r=state.records.find(x=>String(x.id)===el.dataset.recordScope);
   if(r){r.shareScope=el.value;store.set("records",state.records);toast("공유 범위 메모를 바꿨어요.")}}
  const form=el.closest&&el.closest("form[data-prefix]");
@@ -3224,6 +4034,8 @@ document.addEventListener("submit",e=>{
   if(err){const box=$("#compatError");box.textContent=err;box.classList.add("show");return}
   try{const other=computeProfile(d);state.compatResult=Saju.compatibility(core,other.core,state.nickname||"나",d.nickname||"상대");render()}
   catch(err){const box=$("#compatError");box.textContent=err.message;box.classList.add("show")}return}
+ if(form.id==="askChatForm"){e.preventDefault();const q=$("#askChatInput").value.trim();
+  if(!q){toast("궁금한 점을 입력해 주세요.");return}sendAsk(q);return}
  if(form.id==="askForm"){e.preventDefault();const q=$("#askQuestion").value.trim();
   if(!q){toast("궁금한 점을 입력해 주세요.");return}state.askAnswer=Saju.askQuestion(core,q);render();
   const ans=$("#askAnswer");if(ans)ans.scrollIntoView({behavior:"instant",block:"start"});return}
